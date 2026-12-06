@@ -36,7 +36,7 @@ logic and asks the profile for the game's data.
 - `WadSpecialTranslator` applies the profile's special remaps once on the parsed level, before the later build passes.
 - Examples: `skyForLevel`, `weaponSlots`, `soundDefs`, `monsterDefs`, `progressionRules`, `levelNames`.
 - Level name order: `UMAPINFO`, then the WAD's `DEHACKED` strings (Freedoom), then `levelNames()`.
-- TNT and Plutonia have no transcribed finale texts, so their chapter ends show no story text.
+- TNT and Plutonia have no transcribed finale texts, so their chapter ends show no story text unless the WAD brings its own (`UMAPINFO`, `DEHACKED`).
 
 ## Files
 

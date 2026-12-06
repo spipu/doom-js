@@ -2,7 +2,7 @@
 
 [← Documentation](./README.md)
 
-The HUD is a modern corner HUD (health, armor, ammo, keys, secrets, kills, ARMS panel) that adapts to the loaded game.
+The HUD is a modern corner HUD (health, armor, ammo, keys, secrets, kills, weapon slots) that adapts to the loaded game.
 A debug overlay (**H** by default), an optional crosshair and a translucent automap (**Tab** by default) share the same overlay.
 The automap shows over the running game, revealed like the original.
 
@@ -12,11 +12,11 @@ The automap shows over the running game, revealed like the original.
 - `toggleMode()` switches between the game view and the debug view by visibility; only the active one is updated.
 - `HudGameBar` is the game view: its own DOM and CSS, no WAD graphics, laid out in the screen corners.
 - Bottom-left: health and armor bars, with the running power-ups above them. Bottom-right: ammo of the active weapon.
-- Top-left: key pips (hidden when the rules give every key), secret and kill counts. Top-right: the ARMS slots and the active weapon name.
+- Top-left: key pips (hidden when the rules give every key), secret and kill counts. Top-right: the numbered weapon slots and the active weapon name.
 - The weapon slots and key colours come from the game profile (`weaponSlots()`, `hudKeyColors()`).
 - When the rules score frags (deathmatch), the top-left corner shows the match clock and every player's frags instead of the counts.
 - With the fps readout on, a ping source adds the ping during a multiplayer session.
-- `HudDoomDebug` extends the engine's `HudDebug` (fps, position, inputs) and adds equipment, level and secrets.
+- `HudDoomDebug` extends the engine's `HudDebug` (fps, position, inputs) and adds the level, the secret and kill counts (frags when the rules score them) and the equipment.
 - `HudDoom` also builds the crosshair, shown while the `display.crosshair` setting is on, and blends the screen tints.
 
 ## Automap

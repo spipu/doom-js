@@ -9,9 +9,9 @@ Up to four devices play together by scanning QR codes both ways: a direct WebRTC
 - The pause menu's Multiplayer entry shares the running game: a lobby of up to four players; the host can add, remove and stop. Others join from the WAD list or a WAD's Multiplayer screen; while a device connects, the host sees whom it is connecting to.
 - A device that cannot reach the host (another network, such as mobile data against the host's Wi-Fi) is told so at once or within seconds, with what to do: the same Wi-Fi, or one device's hotspot.
 - Joined devices show the host's game live (view, HUD, monsters, shots, doors, sounds, effects) and follow its level changes, restarts and loaded saves; they see its pause, its death, its tally and chapter texts (in their own language), and go back to their menu when its game is over.
-- A device too slow to answer is named on screen while the game waits for it, and dropped if it stays silent. A page sent to the background (a phone's locked screen) no longer holds the game, its player standing still; it picks up on its return, shown as away in the lobby and announced to the others.
+- A device too slow to answer is named on screen while the game waits for it, and dropped if it stays silent. A page sent to the background (a phone's locked screen) no longer holds the game (in cooperative and deathmatch its player stands still); it picks up on its return, shown as away in the lobby and announced to the others.
 - In cooperative and deathmatch, a player whose link is lost keeps its seat until the end of the level, unless a newcomer finds no free slot: joining again under the same nickname gives back its player and scores, and its equipment if it was alive.
-- With the fps readout on, a joined device shows its ping to the host, and the host the worst ping of its players. A joined device's touch pad keeps only the menu and the map.
+- With the fps readout on, a joined device shows its ping to the host, and the host the worst ping of its players. In screen sharing, a joined device's touch pad keeps only the menu and the map.
 
 ## Cooperative
 
@@ -26,7 +26,7 @@ Up to four devices play together by scanning QR codes both ways: a direct WebRTC
 - The WAD's Multiplayer screen starts a new deathmatch through the same episode, difficulty, game settings and lobby screens.
 - Every player enters and respawns on a random deathmatch start, holding every key while the map's keys stay out; monsters are there or not as the settings say; every attack hurts the others; there is no save, load or cheat; the map never shows the other players.
 - The HUD shows the match clock (down to the time limit, or up without one) and every player's frags in slot order behind their colours, one's own in bold; a death by nothing counts against oneself.
-- The settings choose weapons that stay on the ground (extra ammo in Doom) or map items that all come back after a while, in a fog and with a sound, except the strongest power-ups (`DoomItemRespawnQueue`).
+- The settings choose weapons that stay on the ground (with extra ammo, except in Heretic) or map items that come back after a while, with an effect and a sound, except the strongest power-ups and those dropped by monsters (`DoomItemRespawnQueue`).
 - A frag limit or a time limit ends the level, whose tally shows every player's frags against every other; each level starts once every player already in the match has built it, or is dropped after a minute; the match ends for everyone on the last level, or for the host once nobody is left to play against.
 
 ## How it works

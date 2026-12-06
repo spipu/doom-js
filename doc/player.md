@@ -3,7 +3,7 @@
 [← Documentation](./README.md)
 
 The player is a vertical cylinder moved by the engine physics, with a Doom layer for equipment, damage and sounds.
-Both follow vanilla Doom closely (the walk is deliberately slower), with optional jump, crouch and fall damage.
+Both follow vanilla Doom closely (the walk speed is a deliberate deviation, about 2/3 of the vanilla run), with optional jump, crouch and fall damage.
 
 ## Main classes
 
@@ -35,7 +35,7 @@ Both follow vanilla Doom closely (the walk is deliberately slower), with optiona
 - Pain and death cries go out as turn events; on death the view rolls and the eye sinks.
 - Timed effects count down in `DoomUser.updateEffects`; `isEffectVisible` adds the vanilla end
   blink, shared by the HUD countdowns, the screen tints and the night-vision light.
-- Loadout and cheat armor come from the game profile; `WadThingBuilder` filters things by skill.
+- Loadout and cheat armor come from the game profile; `WadThingBuilder` filters things by skill and game mode.
 
 ## Files
 

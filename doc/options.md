@@ -23,8 +23,8 @@ The same files hold the input devices, the translations (en / fr / it / es) and 
 - `MenuOptionsModal` extends the generic `AppMenuSettingsModal`: a tab per page, the Multiplayer tab outside a game only (in game it opens from the pause), and a Controls page that first picks the device.
 - After each change, `_applySettings` pushes the values to the inputs (`DoomSettings.applyToInputs`), the language (`applyToTranslator`) and the sound volumes.
 - A `text` setting opens `AppMenuTextEntryModal` with `AppMenuVirtualKeyboard`, filtered by the setting's charset.
-- The renderer: `DoomPresentation.applyRendererSetting` rebuilds the display only when no menu covers the screen (a frame without menu, or the pause closing), so a screen rebuilt under an open menu never covers it. A multiplayer session forces WebGL and hides the renderer from the options.
-- The devices live in `website/js/webapp/input/` (keyboard, mouse, gamepad, virtual gamepad); `Inputs` in `website/js/engine/input/` picks the active one.
+- The renderer: `DoomPresentation.applyRendererSetting` rebuilds the display only when no menu covers the screen (a frame without menu, or the pause closing), so a screen rebuilt under an open menu never covers it. A multiplayer session forces WebGL on every device; on the host, the pause's options then hide the renderer.
+- The raw devices live in `website/js/webapp/input/` (keyboard, mouse, gamepad, virtual gamepad); in `website/js/engine/input/`, `InputGamepad` and `InputVirtualGamepad` lay the game actions over the pads and `Inputs` picks the active device.
 - The devices never reach the simulation directly: a command sampler (`InputCommandSampler`) turns them into one plain-data command per turn (movement axes, look angles in degrees, named buttons with the game's fire, weapon switch and full-kit cheat, the weapon wheel steps), which the world and the game consume.
 - Translations: `main.js` adds the catalogs of `AppMenuTranslations` and `DoomTranslations` to `appTranslator`, English as fallback; `doomFinaleTexts.js` fetches the finale catalogs of the games that have one. An unknown code returns the code itself.
 

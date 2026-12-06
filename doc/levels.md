@@ -10,8 +10,8 @@ Exits follow the vanilla progression, secret exits included, with `UMAPINFO` ove
 - Exit specials, as internal codes after the profile's translation (Heretic's 105 becomes 124): switch 11 (normal) and 51 (secret), walk-over 52 (normal) and 124 (secret).
 - `WadSwitchBuilder` and `WadWalkTriggerBuilder` mark them; `DoomSwitchInteraction` and `DoomWalkTriggerInteraction` call the exit callback.
 - Damage sector 11 also exits (normal) once the player's health is 10 or less.
-- The callback reaches `DoomGame._onLevelExit(secret)`, which shows the tally.
-- After the last level, the game goes back to the menu.
+- A boss death whose map action is an exit (`DoomBossDeath`), the Icon of Sin's death and a deathmatch frag or time limit also exit (normal); all reach `DoomGame._onLevelExit(secret)`, which shows the tally.
+- When there is no next level (end of game), the game goes back to the menu.
 
 ## Progression (`WadMapInfo`)
 
@@ -21,14 +21,14 @@ Exits follow the vanilla progression, secret exits included, with `UMAPINFO` ove
 - MAPxx: secret exit goes to MAP31, then MAP32; both return to MAP16; MAP30 ends the game.
 - The profile's `explicitRoutes` override these patterns (Heretic's E6M3 loops back to E6M1).
 - Other levels follow lump order; a target absent from the WAD also falls back to lump order.
-- A `UMAPINFO` lump overrides the defaults field by field (next maps, end of game, level name, texts).
+- A `UMAPINFO` lump overrides the defaults field by field (next maps, end of game, level name, music, texts).
 
 ## Tally
 
-- `DoomLevelStats` counts kills, items, secrets and level time.
-- `MenuModal.tally` shows the title, the time and one bar per score.
+- `DoomLevelStats` counts kills, items, secrets, level time and frags.
+- `MenuModal.tally` shows the title, the time and one line per score (bar, count, percentage).
 - The title reads "Level … finished!" (or the code and name when the level has a name), "Episode finished!" or "Game over!".
-- In multiplayer, the scores become a table per player (frags in deathmatch).
+- In cooperative and deathmatch games, the scores become a table with one column per player (frags in deathmatch).
 
 ## Chapter texts
 

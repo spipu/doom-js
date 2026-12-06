@@ -9,7 +9,7 @@ generic: each monster's stats and states come from the game profile.
 ## Data: definitions and states
 
 - The profile's `monsterDefs()` gives each monster its stats (health, radius, speed, pain
-  chance...) and its state machine, transcribed from the original zscript actors.
+  chance...) and its state machine, transcribed from the UZDoom zscript actors.
 - `DoomMonsterDef` turns that table into immutable `DoomMonsterState` frames (sprite, tics,
   action, next state); `DoomMonsterCatalog` finds the def of a map thing number.
 - `skillRules()` gives the rules per skill: skill 5 has fast monsters and instant reaction,
@@ -27,8 +27,8 @@ generic: each monster's stats and states come from the game profile.
   and the `A_*` actions of both games (bullets, missiles, fans, charges).
 - Attacks reuse the player's systems: `DoomHitscan`, `DoomProjectileSystem` and the shared
   damage pipeline, with `DoomMonsterTrace` finding the bodies a ray meets.
-- `DoomMonsterDamage` is that pipeline, for monsters, barrels and the player alike: blood,
-  thrust, health, then pain or death. The hit body turns on its attacker: infighting.
+- `DoomMonsterDamage` is that pipeline, for monsters, barrels and the player alike. A monster
+  gets blood, thrust, health, then pain or death, and turns on its attacker: infighting.
 
 ## Bosses, movers and display
 

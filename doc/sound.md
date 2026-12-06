@@ -17,17 +17,17 @@ The game layer (`website/js/doom/sound/`) fills it from the selected WAD and dec
 - `SoundEffectPlayer` plays each sound on a channel (source, gain, pan) and limits how many play at once.
 - The simulation emits most sounds as turn events (`DoomTurnEvents`); `DoomTurnEventPlayer` plays them through `doomSound`.
 - `DoomMoverSounds` voices doors, lifts, floors and ceilings from the engine's motion-change hook, calling `doomSound` directly.
-- `DoomAmbientSounds` runs looping ambient points and Heretic's ambient scheduler on `DoomSoundSequencePlayer`.
+- `DoomAmbientSounds` runs looping ambient points, and Heretic's ambient scheduler on a `DoomSoundSequencePlayer`.
 - Monster sounds come from the profile (`monsterSounds()`); `setPaused()` freezes the effects with the pause.
 - The menus use light synthesized clicks (`SoundSynth`, `UI_TONES`), never a WAD lump, so they do not depend on the WAD.
-- Distinct accents mark navigation, validation and cancel; `AppMenuSound` hands the menu events to `doomSound.playUi()`.
+- Distinct accents mark navigation, validation, cancel and a refused input; `AppMenuSound` hands the menu events to `doomSound.playUi()`.
 
 ## Music
 
 - The WAD's own songs (MUS or MIDI lumps) are synthesized in real time on an OPL3 FM emulator.
 - The emulator is libADLMIDI, vendored in `website/lib/libadlmidi/`, running in an AudioWorklet.
 - It is fed with the WAD's own GENMIDI instrument bank, converted by `WadGenmidi.toWopl()`: the original Sound Blaster sound.
-- The engine defines the `SoundMusicSynth` contract; `SoundMusicSynthAdlMidi` is the only class that touches the library.
+- The engine defines the `SoundMusicSynth` contract; `SoundMusicSynthAdlMidi` is the only class that calls the library (`DoomSoundSystem` only gives it the file paths).
 - `SoundMusicPlayer` plays one track at a time and fades out a leaving song over 500 ms.
 - Title music plays on the WAD menu (`playMenuMusic()`, lumps from the profile's `menuMusicLumps()`).
 - In game, each level plays its own song: `WadMapInfo.musicLumpsFor()` returns the profile's `levelMusicLumps()` (vanilla reuse rules), or the UMAPINFO music.

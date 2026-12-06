@@ -2,8 +2,7 @@
  * Vanilla A_BossDeath (p_enemy.c, heretic A_HBossDeath): when the LAST live
  * monster of a boss def dies on its map, the map action fires — tagged movers
  * start (floors no linedef declares, the code is their only activator) or the
- * level simply exits. Built per level by WadWorldBuilder from the profile's
- * bossActions(); stateless — the monster records and the instance anims
+ * level simply exits. Stateless — the monster records and the instance anims
  * already carry everything a save needs.
  */
 class DoomBossDeath {

@@ -12,17 +12,17 @@ Pickups are engine instances with a proximity interaction that applies their eff
 - A sprite in a sector with a light effect pulses with that sector.
 - Solid decorations block, and things standing on a moving floor follow it; hanging things stay on the ceiling.
 - Pickups are reached inside a vanilla-style cylinder, so a key on a ledge can be taken from the floor below.
-- A pickup that would do nothing (full health or armour, weapon or key already held) stays on the ground, unless it counts towards the item score.
+- A pickup that would do nothing (full health, armour or ammo, key already held, owned weapon with full ammo) stays on the ground, unless it counts towards the item score.
 - Effects cover weapons, ammo, backpack, health, armour, keys, power-ups and the megasphere.
 - Weapons, keys and power-ups ring their own pickup sound; other items play the plain item sound.
-- In a multiplayer game, placed weapons and keys can stay on the ground, as the profile says; taken items can come back when the rules respawn items.
+- In coop, and in deathmatch with the weapons-stay option, placed weapons and keys can stay on the ground, as the profile says; in deathmatch with the items-respawn option, taken items come back.
 
 ## How it works
 
 - The profile gives `thingDecorations()` and `thingTypes()`; `createThingCatalog()` turns them into a `DoomThingCatalog`.
 - `DoomThingCatalog.getThingForType(type)` returns a descriptor: kind (decoration, pickup, spot), frames, solid, radius, ceiling, effect.
 - `WadSpriteBank` decodes the WAD sprites into engine textures, with their offsets.
-- `WadThingBuilder` reads THINGS, filters by skill and game mode, finds each thing's sector and prepares its sprite frames.
+- `WadThingBuilder` reads THINGS, filters by skill and game mode, finds each thing's sector and prepares its sprite frames; Heretic's mace spots skip the filters and one per group spawns.
 - `WadWorldBuilder._registerThings` creates one shared `Billboard` per sprite, light, light group and kind (pickup or not), and one `Instance` per thing.
 - Solid things get a box collision; `_resolveThingFloor` makes a thing ride the lift, rising floor or stair under it.
 - Pickups get a `proximity` trigger with a cylinder of `PICKUP_RADIUS` and a reach below the feet of `PICKUP_REACH_BELOW` (both in `WadConstants`).

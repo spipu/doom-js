@@ -6,7 +6,7 @@
  * triggers, monsters and the RNG index.
  *
  * Assumed exclusions (transient or cosmetic, like most of what vanilla also
- * skips): sprite effects, decals, sector light phases, sector sound targets,
+ * skips): sprite effects, decals, sector sound targets,
  * the fine psprite state (the active weapon replays its raise) and the
  * monsters' render smoothing.
  *

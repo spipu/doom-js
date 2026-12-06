@@ -15,12 +15,12 @@ sources. The machinery in `website/js/doom/weapon/` only knows generic actions; 
 - Each state may run an action (`_runAction`): `fireMelee`, `fireHitscan`, `fireProjectiles`,
   `light1`/`light2`... The fire actions use the ammo; `_checkAmmo` runs before each attack and
   sends a dry weapon down, falling back in the order given by the profile (`weaponFallbackOrder`).
-- `DoomHitscan` casts one ray per pellet from the eye with free aim (yaw and pitch, no autoaim).
-  A body hit goes to the shared damage pipeline; a surface hit gets a decal, then a puff.
+- `DoomHitscan` casts one ray per pellet from the eye with free aim (yaw and pitch, no autoaim): a body
+  hit goes to the damage pipeline; a surface hit splashes a liquid floor, then gets the weapon's decal, if any, and its puff.
 - `DoomProjectileSystem` moves shots one tic at a time and raycasts each step: fans, ballistic
   drops, bounces and seekers, then the impact, the explosion and its blast.
 - Monsters fire through the same two systems (`DoomHitscan.fireMonster`, `spawnAtTarget`).
-- `DoomGunTriggers` fires the shoot-activated lines crossed by a hitscan trace.
+- `DoomGunTriggers` fires the shoot-activated lines crossed by a player's hitscan trace.
 - `DoomRandom` is the vanilla `P_Random` table, so spread and damage match the original.
 
 ## What the player sees

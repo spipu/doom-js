@@ -2,7 +2,7 @@
 
 [← Documentation](./README.md)
 
-Doors, lifts, floors, stairs, ceilings and crushers are built from the WAD when a level loads, as engine instances that play keyframe animations. Separate trigger objects (switches, walk-over lines, gunfire lines, teleporters, boss deaths) start them.
+Doors, lifts, floors, stairs, ceilings and crushers are built from the WAD when a level loads, as engine instances that play keyframe animations. Separate trigger objects (switches, walk-over lines, gunfire lines, boss deaths) start them; teleporters are separate trigger objects too.
 Sector effects (damage, lights, pushes, secrets) each run as one interaction per level.
 
 ## What the player gets
@@ -31,7 +31,7 @@ Sector effects (damage, lights, pushes, secrets) each run as one interaction per
 
 - `DoomSwitchInteraction` presses a switch, swaps its SW1/SW2 texture, and changes nothing (no swap, no sound, not spent) when no target took the action.
 - `DoomWalkTriggerInteraction` and `DoomTeleportInteraction` fire when a player really crosses the line; `DoomMonsterSystem` fires the lines monsters cross.
-- `DoomGunTriggers.onTrace` tests hitscan traces against gunfire lines; `DoomBossDeath` fires the profile's `bossActions()` on the last boss death.
+- `DoomGunTriggers.onTrace` tests the player's hitscan shots against gunfire lines; `DoomBossDeath` fires the profile's `bossActions()` on the last boss death.
 - Line actions that move nothing (lights) go through `DoomLineActions`, which binds an action name to its handler.
 - `DoomSectorDamageInteraction`, `DoomSecretInteraction` and `DoomSectorPushInteraction` ask `DoomSectorZones` which sector an actor is in.
 - `DoomSectorLightInteraction` runs the light effects, sector by sector.

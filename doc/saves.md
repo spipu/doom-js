@@ -2,7 +2,7 @@
 
 [← Documentation](./README.md)
 
-The player has five save slots per WAD: saved from the pause menu, loaded from the WAD menu, the pause menu and the death menu.
+The player has five save slots per WAD: saved from the pause menu, loaded from the WAD menu (Load, or Continue for the latest save), the pause menu and the death menu.
 A save captures the full game state and loading rebuilds the level and restores it exactly (transient or cosmetic details excepted).
 The level itself is never stored: loading replays the level build, then patches the saved state on top.
 
@@ -18,13 +18,13 @@ The level itself is never stored: loading replays the level build, then patches 
 
 - `DoomSaveStore` (global `doomSaveStore`, opened by `MenuNavigator._boot`) stores each slot in two stores of the database: `save` holds the light metadata (WAD, slot, level, skill, date, format version), `saveFile` holds the snapshot. Listing the slots never reads a snapshot.
 - Its API is small: `list(wadId)`, `read(wadId, slot)`, `write(meta, snapshot)` in one transaction, `remove(wadId, slot)`.
-- **Save**: the pause hands the save-slot modal (`MenuSaveSlotsModal`) a save context built by `DoomGame._saveContext()`; it is null when the mode forbids saving (or without WAD metadata), so the save and load entries are hidden.
+- **Save**: the pause hands the save-slot modal (`MenuSaveSlotsModal`) a save context built by `DoomGame._saveContext()`; it is null when the mode forbids saving (deathmatch), on a sub device or without WAD metadata, so the save and load entries are hidden.
 - The capture goes `DoomGame.captureSnapshot` → the game role → `DoomSimulation.captureSnapshot` → `DoomGameSnapshot.capture`, which receives its dependencies as an explicit context.
 - The snapshot is plain JSON-safe data: player state and position, level stats, random index, coded instances (doors, lifts, pickups…), interactions, gun triggers, sector surfaces, automap, monsters and missiles in flight.
 - **Load from the WAD menu**: `MenuNavigator.startFromSave` boots the menu, then `_launchFromSave` reads the slot, checks its version, then builds a `DoomGame` with `setRestoreSnapshot` and starts the level with the saved spawn point (`DoomGameSnapshot.spawnOverrideOf`).
 - **Load in game**: `DoomGame._loadFromSave` reads and checks the save before the running level goes down, so a broken slot does not cost the current game.
 - `DoomGameSnapshot.apply` runs once the rebuilt level is wired, before the first frame: level stats, surfaces, instances, interactions, gun triggers, automap, monsters, missiles, then the player position (he may stand on a lift restored mid-travel) and the random index.
-- Not saved (transient or cosmetic): sprite effects, decals, sector light phases, sector sound targets, the fine weapon sprite state (the weapon replays its raise) and the monsters' render smoothing.
+- Not saved (transient or cosmetic): sprite effects, decals, sector sound targets, the fine weapon sprite state (the weapon replays its raise) and the monsters' render smoothing.
 
 ## Format version
 
