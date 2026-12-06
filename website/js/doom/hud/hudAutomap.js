@@ -3,7 +3,7 @@
  * stops for it — the player can keep walking with the map open, and the virtual
  * pad stays on top of it.
  *
- * Fixed framing: the whole level is fitted once per level, never centred on the
+ * Fixed framing: the whole level is fitted, never centred on the
  * player, so the map reads like a paper plan rather than a radar — north up,
  * or north to the right when turning the plan a quarter fills the panel better
  * (see _layout). Only the walls and the player are drawn (vanilla shows the

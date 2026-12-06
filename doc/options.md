@@ -8,13 +8,13 @@ The same files hold the input devices, the translations (en / fr / it / es) and 
 
 ## What the player sees
 
-- **Options & persistent settings**: Display, Game, Multiplayer, Sound and Controls pages, full keyboard and gamepad remapping included (one key or button per action), with a confirmed reset.
-- The Multiplayer page, offered from a WAD's menu and from the pause's Multiplayer entry, holds the cooperative and deathmatch game settings and the player's nickname.
+- **Options & persistent settings**: Display, Game, Multiplayer, Sound and Controls pages, full keyboard and gamepad remapping included (one key, button or stick axis per action), with a confirmed reset.
+- The Multiplayer page, offered from a WAD's options and Multiplayer screen and from the pause's Multiplayer entry, holds the cooperative and deathmatch game settings and the player's nickname.
 - The nickname is typed on an on-screen keyboard laid out like the interface language's (AZERTY in French, QWERTY otherwise), walked with the mouse, touch, arrows or gamepad, or on the physical keyboard; never through the OS keyboard.
 - **Renderer choice**: the Display page picks one of the four rendering modes (see [the Spipu3D engine](https://github.com/spipu/3d-engine/blob/main/doc/engine.md)), WebGL by default.
 - A renderer change applies to the running level without reloading it: the screen, the engine and the HUD are rebuilt on the next frame no menu covers, or when the pause closes; the level and the player carry on untouched.
 - **Inputs**: keyboard+mouse, gamepad (press a button to activate it), or a touch virtual gamepad laid out for a 4-finger claw grip, with per-gesture dead zones and firing sensitivity.
-- **Translation (en / fr / it / es)**: the interface texts go through a translation catalog addressed by code, the finale texts included unless the WAD carries its own (Freedoom); numbers and dates follow the locale (`Intl`, `toLocaleDateString`).
+- **Translation (en / fr / it / es)**: the interface texts go through a translation catalog addressed by code, the finale texts of Doom and Heretic included (a WAD's own texts, such as Freedoom's, stay as written); numbers and dates follow the locale (`Intl`, `toLocaleDateString`).
 
 ## How it works
 

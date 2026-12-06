@@ -15,7 +15,7 @@ Pickups are engine instances with a proximity interaction that applies their eff
 - A pickup that would do nothing (full health, armour or ammo, key already held, owned weapon with full ammo) stays on the ground, unless it counts towards the item score.
 - Effects cover weapons, ammo, backpack, health, armour, keys, power-ups and the megasphere.
 - Weapons, keys and power-ups ring their own pickup sound; other items play the plain item sound.
-- In coop, and in deathmatch with the weapons-stay option, placed weapons and keys can stay on the ground, as the profile says; in deathmatch with the items-respawn option, taken items come back.
+- In coop, placed weapons and keys stay on the ground, as the profile says. Deathmatch leaves the keys out; with the weapons-stay option, placed weapons stay; with the items-respawn option, taken map items come back, except the types the profile excludes.
 
 ## How it works
 
@@ -26,9 +26,9 @@ Pickups are engine instances with a proximity interaction that applies their eff
 - `WadWorldBuilder._registerThings` creates one shared `Billboard` per sprite, light, light group and kind (pickup or not), and one `Instance` per thing.
 - Solid things get a box collision; `_resolveThingFloor` makes a thing ride the lift, rising floor or stair under it.
 - Pickups get a `proximity` trigger with a cylinder of `PICKUP_RADIUS` and a reach below the feet of `PICKUP_REACH_BELOW` (both in `WadConstants`).
-- `DoomSimulation` adds one `DoomPickupInteraction` per pickup; it calls `DoomItemRules.applyPickup` and removes the instance once taken, unless it stays on the ground.
+- `DoomSimulation` adds one `DoomPickupInteraction` per map pickup and per monster drop template; it calls `DoomItemRules.applyPickup` and removes the instance once taken, unless it stays on the ground.
 - `DoomItemRules` applies the effect to the player; the definitions come from `DoomItemCatalog` (weapons, ammo, items of the profile).
-- `DoomItemRespawnQueue` and `DoomPickupSpawner` bring taken items back on the floor where they stood.
+- With the deathmatch items-respawn option, `DoomItemRespawnQueue` and `DoomPickupSpawner` bring taken map items back on the floor where they stood.
 
 ## Files
 

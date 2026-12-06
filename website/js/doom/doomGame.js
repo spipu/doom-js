@@ -615,7 +615,7 @@ class DoomGame {
         this._presentation.teardown();
     }
 
-    // Called by an exit line: the tally, the optional story text, then the
+    // The tally, the optional story text, then the
     // next level (or back to the menu after the last one). The subs show the
     // same screens, without their buttons.
     _onLevelExit(secret = false) {

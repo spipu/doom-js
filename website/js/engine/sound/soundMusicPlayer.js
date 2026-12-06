@@ -2,11 +2,9 @@
  * One music track at a time, driven through the SoundMusicSynth contract — the
  * player knows nothing of formats or synthesis libraries.
  *
- * Every start is gated on three things: an injected synth, a running audio
- * context (a track asked for before the first user gesture starts by itself
- * once the engine unlocks) and a non-zero music volume — at zero the request
- * is remembered without starting, and raising the volume plays it (the UZDoom
- * rule). The actual loudness lives on the engine's music bus; the gate only
+ * A track asked for before the first user gesture starts by itself once the
+ * engine unlocks. At a zero music volume the request is remembered without
+ * starting, and raising the volume plays it (the UZDoom rule). The actual loudness lives on the engine's music bus; the gate only
  * decides whether the synth runs at all. A leaving song fades out through a
  * dedicated gain node before the next one starts. All synth work is
  * serialized on one promise chain, so rapid track changes can never

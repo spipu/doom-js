@@ -4,13 +4,13 @@
  * bobs the weapon from the player's speed, drives the raise/lower on a
  * retargetable pending weapon, consumes ammo and dispatches the fire actions
  * to the injected attack systems (hitscan / projectiles). No rendering here:
- * every tic it writes the player's DoomWeaponView, which the presentation draws.
+ * it writes the player's DoomWeaponView, which the presentation draws.
  */
 class DoomPlayerWeapon {
     /**
      * @param {DoomItemCatalog}      itemCatalog   - weapon definitions
      * @param {Array<object>}        fallbackOrder - profile weaponFallbackOrder
-     * @param {DoomWeaponView}       view          - the player's, written every tic
+     * @param {DoomWeaponView}       view          - the player's
      * @param {DoomUser}             user
      * @param {DoomRandom}           rng
      * @param {DoomTurnEvents}       events

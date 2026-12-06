@@ -4,7 +4,7 @@
  * ParseFloor, p_terrain.cpp).
  *
  * The profile provides the original game's tables; a TERRAIN lump overlays
- * them entry by entry, like ANIMATED and SWITCHES. Its ZDoom actor classes map
+ * them entry by entry. Its ZDoom actor classes map
  * onto the profile's effect templates, unknown ones onto nothing.
  */
 class WadTerrainBank {

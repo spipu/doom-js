@@ -108,14 +108,14 @@ class Engine3d {
     }
 
     // Scene-wide light floor 0..1 (null = off) that also bypasses the depth
-    // shading. webgl and full.
+    // shading.
     setLightOverride(value) {
         this.lightOverride = value;
         return this;
     }
 
     // Scene-wide additive light 0..1 on every non-fullbright face, depth shading
-    // included. webgl and full.
+    // included.
     setLightBoost(value) {
         this.lightBoost = value;
         return this;

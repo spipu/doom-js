@@ -1,7 +1,7 @@
 /**
  * Doom debug HUD view: extends HudDebug (fps / position / inputs / energy) and
  * appends the player's Doom equipment — armor, weapons, ammo, items, timed
- * effects — plus the running level identity and secret count. It reads the bound
+ * effects — plus the running level identity. It reads the bound
  * DoomUser directly (no need for the definitions catalog).
  */
 class HudDoomDebug extends HudDebug {

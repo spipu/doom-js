@@ -50,7 +50,7 @@ class GameProfileList {
 
     /**
      * Every registered profile plus the fallback — for the boot-time loaders
-     * that must cover all games before any WAD is picked (decal graphics).
+     * that must cover all games before any WAD is picked.
      *
      * @returns {AbstractGameProfile[]}
      */

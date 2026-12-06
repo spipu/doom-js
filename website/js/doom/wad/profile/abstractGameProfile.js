@@ -570,9 +570,7 @@ class AbstractGameProfile {
      * What each terrain code does, transcribed from the splash blocks of the
      * TERRAIN lump. Every component is optional, so one shape covers them all:
      * `base` (the ripple spreading on the spot), `chunk` (the piece thrown out
-     * of it) with its `chunkVel`, and `sound`. A terrain declaring none is a
-     * liquid that splashes nothing — which is how the Doom family keeps its
-     * impact decals filtered without gaining a splash it never had.
+     * of it) with its `chunkVel`, and `sound`.
      *
      * chunkVel carries the lump's own fields: the velocity is
      * `(Random2() << xVelShift) / 65536` and `(Random2() << yVelShift) / 65536`

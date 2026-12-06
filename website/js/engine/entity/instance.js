@@ -57,7 +57,6 @@ class Instance extends AbstractLoadedEntity {
         this._renderScale            = 1;
         this._renderDepthBias        = 0;
 
-        // Collision (none | faces | box)
         this._collisionShape    = 'none';
         this._collisionRadius   = null;
         this._collisionHeight   = null;   // box standing on the origin; null = the object's own height

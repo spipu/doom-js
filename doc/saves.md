@@ -3,7 +3,7 @@
 [← Documentation](./README.md)
 
 The player has five save slots per WAD: saved from the pause menu, loaded from the WAD menu (Load, or Continue for the latest save), the pause menu and the death menu.
-A save captures the full game state and loading rebuilds the level and restores it exactly (transient or cosmetic details excepted).
+A save captures the level state and the local player, and loading rebuilds the level and restores them exactly (transient or cosmetic details excepted).
 The level itself is never stored: loading replays the level build, then patches the saved state on top.
 
 ## What the player sees
@@ -11,7 +11,7 @@ The level itself is never stored: loading replays the level build, then patches 
 - **Save / load**: five slots per WAD; the slot modal always shows five rows, a used one with its level, skill and date (seconds included) and a delete cross.
 - Saving over a used slot and deleting a slot both ask for a confirmation; a *Saving* modal stays at least one second, then the game resumes.
 - A dead player cannot save: the pause shows a message instead.
-- A save made by an earlier version the game can no longer resume as is restarts its level from the beginning, with the saved equipment and keys (health back to full when lower) or with the starting equipment, or can be deleted.
+- A save made by an earlier version the game can no longer resume as is restarts its level from the beginning, with the saved equipment and keys (health back to full when lower, timed powerups gone) or with the starting equipment, or can be deleted.
 - One from a version too different keeps only the restart with the starting equipment or the deletion.
 
 ## How it works
@@ -24,7 +24,7 @@ The level itself is never stored: loading replays the level build, then patches 
 - **Load from the WAD menu**: `MenuNavigator.startFromSave` boots the menu, then `_launchFromSave` reads the slot, checks its version, then builds a `DoomGame` with `setRestoreSnapshot` and starts the level with the saved spawn point (`DoomGameSnapshot.spawnOverrideOf`).
 - **Load in game**: `DoomGame._loadFromSave` reads and checks the save before the running level goes down, so a broken slot does not cost the current game.
 - `DoomGameSnapshot.apply` runs once the rebuilt level is wired, before the first frame: level stats, surfaces, instances, interactions, gun triggers, automap, monsters, missiles, then the player position (he may stand on a lift restored mid-travel) and the random index.
-- Not saved (transient or cosmetic): sprite effects, decals, sector sound targets, the fine weapon sprite state (the weapon replays its raise) and the monsters' render smoothing.
+- Not saved: transient or cosmetic details (sprite effects, decals, sector sound targets, the fine weapon sprite state, as the weapon replays its raise, and the monsters' render smoothing) and, in coop, the other players: only the local player is captured.
 
 ## Format version
 

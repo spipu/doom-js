@@ -4,7 +4,6 @@
  *   - joy 1 axes  : movement, -1..+1 (+X = strafe right, +Y = forward)
  *   - joy 2 deltas: look, pixel-equivalent (mouse delta passthrough, stick
  *                   position converted with the look speed and the given dt)
- *   - buttons     : jump, action, crouch, run, fire, pause
  * Device priority: gamepad > virtual gamepad (touch-only device) > keyboard+mouse,
  * unless the page forces an available device (setPreferredMode).
  * Gamepad presence is event-driven (gamepadconnected / gamepaddisconnected —
@@ -244,8 +243,7 @@ class Inputs {
      * target that answers nothing. Only the virtual pad is concerned: on a
      * physical pad or a keyboard, the game refuses the move itself.
      *
-     * @param {string}  control 'jump' | 'crouch' | 'action' | 'pause' |
-     *                          'weaponNext' | 'map' | 'fire' | 'move' | 'aim'
+     * @param {string}  control
      * @param {boolean} allowed
      */
     setVirtualPadControlAllowed(control, allowed) {

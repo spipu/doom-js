@@ -172,7 +172,7 @@ class MenuNavigator {
     }
 
     /**
-     * WAD selected → its menu (new game, options, about, quit). A WAD imported
+     * WAD selected → its menu. A WAD imported
      * before the identities existed gets its own here, in the background:
      * nothing on screen waits for it.
      * @param {object} meta

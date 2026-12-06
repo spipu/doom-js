@@ -4,15 +4,6 @@
  * drives while the sound plays. The player knows nothing about games, menus,
  * emitters or listeners: it receives ready-made gains and pans, plain per-call
  * start limits, and opaque origins it only measures distances between.
- *
- * Start regulation (all of it skipped for 'ui' channels):
- *  - a sound already playing on the same replaceKey is replaced (a restart,
- *    always accepted);
- *  - a 'singular' sound refuses to start while a copy of its key plays;
- *  - at most `limit` copies of the same key within `limitRange` units;
- *  - at the channel cap, the positional channel with the lowest gain (the
- *    best proxy of the farthest one) is evicted — never a ui channel, never a
- *    position-less one.
  */
 class SoundEffectPlayer {
     static MAX_CHANNELS_DEFAULT = 64;

@@ -17,12 +17,12 @@ Both follow vanilla Doom closely (the walk speed is a deliberate deviation, abou
 
 - The engine builds the body from the class set by `setUserClass(DoomUser)` in `main.js`, with
   the parameters of `WadConstants.USER_DEFAULTS` (vanilla gravity, 36-unit jump, 24-unit steps).
-- Each frame `World.update` calls `beginFrame`, applies the command (move, look, jump, crouch),
-  then `User.updateMove(collision)` resolves floors, ceilings and walls.
+- Each turn on the host (a sub device only receives the result), `World.update` calls `beginFrame`, applies the
+  command (move, look, jump, crouch), then `User.updateMove(collision)` resolves floors, ceilings and walls.
 - `Collision` sorts triangles into floors, ceilings and walls; solid things block as Doom
   square boxes; moving floors carry the player and crushers pinch him.
-- Blocking lines and walls under the sky get a collision band that no jump can clear into the
-  void or the rock behind them (`WadStaticMapBuilder`, `WadConstants.JUMP_GUARD_HEIGHT`).
+- Blocking lines get a collision band over their whole opening; one-sided walls under a sky, and upper walls
+  below a sky, get a band above their top that no jump can clear (`WadStaticMapBuilder`, `WadConstants.JUMP_GUARD_HEIGHT`).
 - Jump, crouch and fall damage are options (`DoomPlayer.applyMovementSettings`).
 - Crouch lowers the height smoothly and stands back up only when the ceiling leaves room.
 - Fall damage (`User._endFall`) grows with the fall height between two thresholds; a long enough
@@ -34,7 +34,7 @@ Both follow vanilla Doom closely (the walk speed is a deliberate deviation, abou
   keeps the player alive in an exit sector, then armor absorbs its class share (`User.takeDamage`).
 - Pain and death cries go out as turn events; on death the view rolls and the eye sinks.
 - Timed effects count down in `DoomUser.updateEffects`; `isEffectVisible` adds the vanilla end
-  blink, shared by the HUD countdowns, the screen tints and the night-vision light.
+  blink, shared by the HUD countdowns, the screen tints, the night-vision light and the see-through weapon of invisibility.
 - Loadout and cheat armor come from the game profile; `WadThingBuilder` filters things by skill and game mode.
 
 ## Files

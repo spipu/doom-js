@@ -2,8 +2,8 @@
 
 [← Documentation](./README.md)
 
-Doors, lifts, floors, stairs, ceilings and crushers are built from the WAD when a level loads, as engine instances that play keyframe animations. Separate trigger objects (switches, walk-over lines, gunfire lines, boss deaths) start them; teleporters are separate trigger objects too.
-Sector effects (damage, lights, pushes, secrets) each run as one interaction per level.
+Doors, lifts, floors, stairs, ceilings and crushers are built from the WAD when a level loads, as engine instances that play keyframe animations. A manual door opens when a player or a monster uses it, a timer door on its own clock; separate trigger objects (switches, walk-over lines, gunfire lines) and boss deaths start the others; teleporters are separate trigger objects too.
+Sector effects (damage, lights, pushes, secrets) each run as one interaction per level, only when the level has such sectors.
 
 ## What the player gets
 
@@ -15,13 +15,13 @@ Sector effects (damage, lights, pushes, secrets) each run as one interaction per
 - Wall textures stay pegged as the original draws them: a floor-pegged wall or switch rides its floor, an unpegged riser stays pinned to the world.
 - Sector effects: damaging floors, floor mutations ("+change"), scrolling walls, dynamic lights, distance shading, secret counting.
 - Walk-over lines turn rooms dark, light them up or set them strobing; switches only light them up or turn them dark.
-- Heretic pushes (wind, conveyors, ice) act on the player and on monsters.
+- Heretic pushes (wind, conveyors, ice) act on every player and on monsters, corpses included.
 
 ## How it is built
 
 - `WadMapAnalyzer` reads the map and finds which sectors are doors, lifts, rising floors and stairs, and which lines trigger them.
 - The special tables (speeds, targets, W1/WR, keys) live in `WadConstants`; a game profile can extend them.
-- One builder per family turns the analysis into instances: `WadDoorBuilder`, `WadLiftBuilder`, `WadRisingFloorBuilder`, `WadStairBuilder`.
+- One builder per family turns the analysis into instances: `WadDoorBuilder` (doors, ceilings, crushers), `WadLiftBuilder`, `WadRisingFloorBuilder`, `WadStairBuilder`.
 - A door or lift carries one animation cycle per special that targets it; the trigger passes its cycle key to `Instance.start`.
 - Trigger builders make separate objects: `WadSwitchBuilder` (switch panels or invisible use zones), `WadWalkTriggerBuilder`, `WadTeleportBuilder`, `WadGunTriggerBuilder`.
 - `WadMapAnalyzer.resolveTaggedTargets` and `moverFamilies` find the instances a tagged line moves; `DoomTriggerTargets.fire` starts them.
@@ -31,7 +31,7 @@ Sector effects (damage, lights, pushes, secrets) each run as one interaction per
 
 - `DoomSwitchInteraction` presses a switch, swaps its SW1/SW2 texture, and changes nothing (no swap, no sound, not spent) when no target took the action.
 - `DoomWalkTriggerInteraction` and `DoomTeleportInteraction` fire when a player really crosses the line; `DoomMonsterSystem` fires the lines monsters cross.
-- `DoomGunTriggers.onTrace` tests the player's hitscan shots against gunfire lines; `DoomBossDeath` fires the profile's `bossActions()` on the last boss death.
+- `DoomGunTriggers.onTrace` tests the players' hitscan shots and melee strikes against gunfire lines; `DoomBossDeath` runs the profile's `bossActions()` when the last monster of a boss type dies on its map: movers start or the level exits.
 - Line actions that move nothing (lights) go through `DoomLineActions`, which binds an action name to its handler.
 - `DoomSectorDamageInteraction`, `DoomSecretInteraction` and `DoomSectorPushInteraction` ask `DoomSectorZones` which sector an actor is in.
 - `DoomSectorLightInteraction` runs the light effects, sector by sector.

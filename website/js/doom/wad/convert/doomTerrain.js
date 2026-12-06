@@ -185,8 +185,7 @@ class DoomTerrain {
 
     /**
      * Splash of the terrain under a point: the ripple where it was born, the
-     * chunk thrown out of it, and the sound. A silent no-op on dry ground, and
-     * on a liquid whose terrain declares no splash (the whole Doom family).
+     * chunk thrown out of it, and the sound. A silent no-op on dry ground.
      *
      * @param {number} x    world X
      * @param {number} yHit height of the impact, moved up to the sector's water line when it has one

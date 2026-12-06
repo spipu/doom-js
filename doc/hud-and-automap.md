@@ -29,12 +29,12 @@ The automap shows over the running game, revealed like the original.
 - `DoomAutomapReveal` replays the renderer's front-to-back BSP walk with an angular clipper: a hidden wall stays dark.
 - Our own extra rule: nothing further than `AUTOMAP_REVEAL_RANGE` (20 m) is revealed.
 - `DoomAutomap.roleOf()` gives each seen line its role: wall, floor step, ceiling step or locked; a two-sided line without a step is not drawn.
-- `HudAutomap` draws in a 2D canvas, the whole level fitted once, never centred on the player; north up or a quarter turn.
-- Colours come from the profile (`automapColors()`); locked lines are drawn thicker in their key's colour (`hudKeyColors()`).
+- `HudAutomap` draws in a 2D canvas, the whole level fitted to the panel, never centred on the player; north up, or a quarter turn when that draws it bigger.
+- Colours come from the profile (`automapColors()`); locked lines are drawn thicker in their key's colour (`hudKeyColors()`), else in the profile's `locked` colour.
 - The title holds the level code and name: the WAD's own name when it carries one, else the game's.
 - With a map power-up (`DoomItemCatalog.hasMapPowerup()`), the unseen lines show in the profile's `notSeen` colour.
 - The other players show as arrows in their slot colour, unless the rules hide them (deathmatch).
-- A WAD without a usable BSP has no automap: the toggle does nothing.
+- A level without a usable BSP has no automap: the toggle does nothing.
 
 ## Files
 

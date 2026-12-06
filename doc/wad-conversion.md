@@ -11,10 +11,10 @@ no generated file, no server. The converter is game-agnostic: game-specific data
 
 - Input: a `WadFile` (the parsed binary WAD) and a level code such as `E1M1` or `MAP01`.
 - `DoomGame.startFromWad` opens a loader batch and calls `DoomLevelLoader.load`.
-- `DoomLevelLoader` runs `WadWorldBuilder.build`, then adds weapon sprites, effect and decal templates and projectile flights.
+- `DoomLevelLoader` runs `WadWorldBuilder.build`, then adds weapon sprites, effect templates and projectile flights, plus decal templates and the generic splash once the shared graphics are decoded.
 - `WadWorldBuilder.build` registers everything through the engine loaders and returns a `DoomBuiltLevel`.
 - `DoomBuiltLevel` hands the level services and totals back to the game.
-- `build` is async only to yield between heavy phases, so the loading modal stays painted.
+- `build` is async to await the SHA-256 of the map lumps and to yield between heavy phases, so the loading modal stays painted.
 
 ## Build steps (`WadWorldBuilder.build`)
 

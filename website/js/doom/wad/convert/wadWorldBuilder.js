@@ -13,8 +13,7 @@ class WadWorldBuilder {
      * @param {WadFile} wadFile
      * @param {string}  levelCode
      * @param {object}  options - {onLevelExit: function, turnEvents: DoomTurnEvents, thingCatalog: DoomThingCatalog, monsterCatalog: DoomMonsterCatalog, skill: number, thingFilter: object, profile: AbstractGameProfile}
-     *                  onLevelExit is wired on the exit switches; turnEvents
-     *                  takes the sounds of the switches, the shot lines and the
+     *                  turnEvents takes the sounds of the switches, the shot lines and the
      *                  terrain; thingCatalog
      *                  maps THING types to world sprites/pickups and monsterCatalog
      *                  to monster definitions; skill (1..5, default 3) drives the
@@ -45,9 +44,6 @@ class WadWorldBuilder {
     }
 
     /**
-     * Async only to yield to the browser between the heavy phases, so the
-     * loading modal stays painted. The engine registration itself is synchronous.
-     *
      * @returns {Promise<DoomBuiltLevel>}
      */
     async build() {

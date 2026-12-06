@@ -3,8 +3,8 @@
  * Instance's radius, the effect descriptor is applied to that DoomUser through
  * DoomItemRules.applyPickup; if anything is consumed the Instance is despawned
  * — unless it stays on the ground for the other players (a weapon or a key in
- * a multiplayer game). Effects that would do nothing (full health/armor, owned
- * weapon/key) leave the sprite in place, faithful to Doom. A removal is told
+ * a multiplayer game). An effect that would do nothing leaves the sprite in
+ * place, faithful to Doom. A removal is told
  * to whoever brings the items back (deathmatch).
  */
 class DoomPickupInteraction extends AbstractInteraction {
