@@ -2,5 +2,49 @@
 
 [← Documentation](./README.md)
 
-- **Moving elements & triggers**: doors (manual, remote, key-locked, timed), lifts, rising floors (a fixed-height raise lifts the floor again at each trigger, up to the ceiling, and every trigger of the same floor aims from wherever the floor and its neighbours currently are — a switch pressed on a busy floor stays unspent), stairs, perpetual platforms, moving ceilings, crushers and the donut, driven by switches, walk-over lines, gunfire, teleporters and boss deaths — behaviours verified against the original sources, including per-side and per-key door activation, and movers that crush, reopen or stall against whoever blocks them. Wall textures stay pegged as the original renders them while floors move: a floor-pegged wall or switch rides its floor, an unpegged riser keeps its texture pinned to the world.
-- **Sector effects**: damaging floors, floor mutations, scrolling walls, dynamic lights, the lines and switches that turn rooms dark, light them up or set them strobing, distance shading, secret counting, and the Heretic pushes (wind, conveyors, ice) on player and monsters.
+Doors, lifts, floors, stairs, ceilings and crushers are built from the WAD when a level loads, as engine instances that play keyframe animations. Separate trigger objects (switches, walk-over lines, gunfire lines, teleporters, boss deaths) start them.
+Sector effects (damage, lights, pushes, secrets) each run as one interaction per level.
+
+## What the player gets
+
+- Doors: manual, remote, key-locked and timed, with per-side and per-key activation.
+- Lifts, rising floors, stairs, perpetual platforms, moving ceilings, crushers and the donut.
+- A fixed-height raise lifts the floor again at each trigger, up to the ceiling; every trigger aims from where the floor and its neighbours currently are.
+- A switch pressed on a busy floor stays unspent: it is used only when its action really starts.
+- Movers crush, reopen or stall against whoever blocks them.
+- Wall textures stay pegged as the original draws them: a floor-pegged wall or switch rides its floor, an unpegged riser stays pinned to the world.
+- Sector effects: damaging floors, floor mutations ("+change"), scrolling walls, dynamic lights, distance shading, secret counting.
+- Lines and switches turn rooms dark, light them up or set them strobing.
+- Heretic pushes (wind, conveyors, ice) act on the player and on monsters.
+
+## How it is built
+
+- `WadMapAnalyzer` reads the map and finds which sectors are doors, lifts, rising floors and stairs, and which lines trigger them.
+- The special tables (speeds, targets, W1/WR, keys) live in `WadConstants`; a game profile can extend them.
+- One builder per family turns the analysis into instances: `WadDoorBuilder`, `WadLiftBuilder`, `WadRisingFloorBuilder`, `WadStairBuilder`.
+- A door or lift carries one animation cycle per special that targets it; the trigger passes its cycle key to `Instance.start`.
+- Trigger builders make separate objects: `WadSwitchBuilder` (switch panels or invisible use zones), `WadWalkTriggerBuilder`, `WadTeleportBuilder`, `WadGunTriggerBuilder`.
+- `WadMapAnalyzer.resolveTaggedTargets` and `moverFamilies` find the instances a tagged line moves; `DoomTriggerTargets.fire` starts them.
+- `WadWorldBuilder` adds the vanilla guards: use range and front side of doors and switches, keys, real line crossing (`WadLineCrossing`).
+
+## How it runs
+
+- `DoomSwitchInteraction` presses a switch, swaps its SW1/SW2 texture, and changes nothing (no swap, no sound, not spent) when no target took the action.
+- `DoomWalkTriggerInteraction` and `DoomTeleportInteraction` fire when an actor really crosses the line.
+- `DoomGunTriggers.onTrace` tests hitscan traces against gunfire lines; `DoomBossDeath` fires the profile's `bossActions()` on the last boss death.
+- Line actions that move nothing (lights) go through `DoomLineActions`, which binds an action name to its handler.
+- `DoomSectorDamageInteraction`, `DoomSecretInteraction` and `DoomSectorPushInteraction` ask `DoomSectorZones` which sector is under the feet.
+- `DoomSectorLightInteraction` runs the light effects, sector by sector.
+- `DoomMoverPressure` applies the same crush, reverse or stall rules to monsters and corpses; `DoomMoverSounds` plays the mover sounds.
+
+## Files
+
+| File | Role |
+|---|---|
+| `website/js/doom/wad/convert/` | Map analysis, mover and trigger builders, runtime interactions |
+| `website/js/doom/wad/convert/wadMapAnalyzer.js` | Finds movers, triggers and tagged targets |
+| `website/js/doom/wad/convert/wadConstants.js` | Special tables, speeds, texture anchors |
+| `website/js/doom/weapon/doomGunTriggers.js` | Lines triggered by gunfire |
+| `website/js/doom/monster/doomBossDeath.js` | Map action on the last boss death |
+| `website/js/doom/monster/doomMoverPressure.js` | Mover pressure on monsters and corpses |
+| `website/js/doom/sound/doomMoverSounds.js` | Door, plat, floor and ceiling sounds |

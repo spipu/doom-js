@@ -15,8 +15,7 @@ class DifficultyScreen extends AbstractMenuScreen {
         this._episode     = null;
         this._showEpisode = false;
 
-        // Skill 0 is our own exploration mode: the skill-1 world without
-        // monsters. The names are a generic scale, not the vanilla titles.
+        // The names are a generic scale, not the vanilla titles.
         this._skills = [0, 1, 2, 3, 4, 5];
     }
 

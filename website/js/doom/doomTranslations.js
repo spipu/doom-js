@@ -843,8 +843,7 @@ class DoomTranslations {
             },
 
             // --- Difficulties ---
-            // Generic scale instead of the vanilla skill titles; skill 0 is our
-            // own monster-free exploration mode.
+            // Generic scale instead of the vanilla skill titles.
             'difficulty.0': {
                 fr: 'Monstres pacifiques',
                 en: 'Pacifist monsters',

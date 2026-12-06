@@ -2,4 +2,43 @@
 
 [← Documentation](./README.md)
 
-- **World things**: every non-enemy THING is a camera-facing sprite, lit by its sector and animated like the original; solid decorations block (and follow a moving floor), pickups are reached inside a vanilla-style cylinder.
+Every decoration and pickup THING of a level (keys included) is read from the THINGS lump and drawn as a camera-facing sprite.
+What each thing type is comes from the game profile; the converter only resolves and places it.
+Pickups are engine instances with a proximity interaction that applies their effect to the player.
+
+## What the player gets
+
+- Every decoration and pickup is a camera-facing sprite, lit by its sector and animated like the original.
+- A sprite in a sector with a light effect pulses with that sector.
+- Solid decorations block, and things standing on a moving floor follow it; hanging things stay on the ceiling.
+- Pickups are reached inside a vanilla-style cylinder, so a key on a ledge can be taken from the floor below.
+- A pickup that would do nothing (full health or armour, weapon or key already held) stays on the ground, unless it counts towards the item score.
+- Effects cover weapons, ammo, backpack, health, armour, keys, power-ups and the megasphere.
+- Weapons, keys and power-ups ring their own pickup sound; other items play the plain item sound.
+- In a multiplayer game, placed weapons and keys can stay on the ground, as the profile says; taken items can come back when the rules respawn items.
+
+## How it works
+
+- The profile gives `thingDecorations()` and `thingTypes()`; `createThingCatalog()` turns them into a `DoomThingCatalog`.
+- `DoomThingCatalog.getThingForType(type)` returns a descriptor: kind (decoration, pickup, spot), frames, solid, radius, ceiling, effect.
+- `WadSpriteBank` decodes the WAD sprites into engine textures, with their offsets.
+- `WadThingBuilder` reads THINGS, filters by skill and game mode, finds each thing's sector and prepares its sprite frames.
+- `WadWorldBuilder._registerThings` creates one shared `Billboard` per sprite, light and light group, and one `Instance` per thing.
+- Solid things get a box collision; `_resolveThingFloor` makes a thing ride the lift, rising floor or stair under it.
+- Pickups get a `proximity` trigger with a cylinder of `PICKUP_RADIUS` and a reach below the feet of `PICKUP_REACH_BELOW` (both in `WadConstants`).
+- `DoomSimulation` adds one `DoomPickupInteraction` per pickup; it calls `DoomItemRules.applyPickup` and removes the instance when something was taken.
+- `DoomItemRules` applies the effect to the player; the definitions come from `DoomItemCatalog` (weapons, ammo, items of the profile).
+- `DoomItemRespawnQueue` and `DoomPickupSpawner` bring taken items back on the floor where they stood.
+
+## Files
+
+| File | Role |
+|---|---|
+| `website/js/doom/object/` | Definitions: decorations, items, weapons, ammo, thing catalog |
+| `website/js/doom/object/doomThingCatalog.js` | Thing type to descriptor |
+| `website/js/doom/wad/convert/wadThingBuilder.js` | Reads THINGS, filters and prepares sprites |
+| `website/js/doom/wad/convert/wadSpriteBank.js` | Sprite decoding |
+| `website/js/doom/wad/convert/doomPickupInteraction.js` | Pickup on contact |
+| `website/js/doom/doomItemRules.js` | What a pickup does to the player |
+| `website/js/doom/doomItemRespawnQueue.js` | Respawn of taken items |
+| `website/js/engine/entity/billboard.js` | Generic camera-facing sprite (engine) |

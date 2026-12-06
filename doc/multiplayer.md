@@ -2,8 +2,49 @@
 
 [← Documentation](./README.md)
 
-- **Screen sharing**: the pause menu's Multiplayer entry shares the running game — a lobby of up to four players, others joining from the WAD list or a WAD's Multiplayer screen by scanning QR codes both ways, with no server or account; the host can add, remove and stop. Joined devices show the host's game live — view, HUD, monsters, shots, doors, sounds and effects — and follow its level changes, restarts and loaded saves; they see its pause, its death, its tally and chapter texts (in their own language) and are sent back to their menu when its game is over. A device too slow to answer is named on screen while the game waits for it, and dropped if it stays silent; one whose page goes to the background (a phone's locked screen) no longer holds the game, its player standing still, and picks up again on its return, shown as away in the lobby and announced to the others. A player whose link is lost keeps its seat until the end of the level: joining again under the same nickname gives it back its player, equipment and scores. While a new device connects, the host sees whom it is connecting to; a device that cannot reach the host — on another network, such as mobile data against the host's Wi-Fi — is told so at once or within seconds, with what to do about it (the same Wi-Fi, or one device's hotspot). With the fps readout on, every device also shows its ping. A joined device's touch pad keeps only the menu and the map.
-- **Cooperative**: the pause menu's Multiplayer entry opens the running game to other players, or turns a screen sharing into one, after a game settings screen (friendly fire); the WAD's Multiplayer screen also starts a new cooperative game, its first level already holding the multiplayer items, the lobby shown over it until Start. Each joined device then plays its own player with its full controls, dropping in at its start during the level, leaving whenever it wants, and following every level change. Every player sees the others in their slot's colour — walking, shooting, hurt, dying, squashed when crouching — and on the map as coloured arrows, and hears their shots, cries and falls from where they stand, while a pickup rings for its taker alone; the lobby shows the colours, and a player who leaves is named on screen for a moment.
-  A dead player respawns at its start by pressing use, leaving its corpse behind; placed weapons and keys stay on the ground for everyone. The tally gives each player's kills, items and secrets, and the host saves and loads the game, the other players following it.
-- **Deathmatch**: the WAD's Multiplayer screen starts a new deathmatch through the same episode, difficulty, game settings and lobby screens. Every player enters and respawns on a random deathmatch start, holding every key while the map's keys stay out; monsters are there or not as the settings say, every attack hurts the others, and there is no save, load or cheat. The HUD shows the match clock — counting down to the time limit, or up without one — and every player's frags in slot order behind their colours, one's own in bold (a death by nothing counts against oneself); the map never shows the other players. The game settings choose between weapons that stay on the ground (giving extra ammo in Doom) and items that all come back a while after being taken, in a fog and with a sound, except the strongest power-ups.
-  A frag limit or a time limit ends the level, whose tally shows every player's frags against every other; each level starts once every player has built it, and the match ends for everyone on the last level, or for the host once nobody is left to play against.
+Up to four devices play together by scanning QR codes both ways: a direct WebRTC link, with no game server or account (public STUN servers only find the addresses). The host (the main) runs the only simulation; the other devices (the subs) show the state it sends each turn.
+
+## Screen sharing
+
+- The pause menu's Multiplayer entry shares the running game: a lobby of up to four players; the host can add, remove and stop. Others join from the WAD list or a WAD's Multiplayer screen; while a device connects, the host sees whom it is connecting to.
+- A device that cannot reach the host (another network, such as mobile data against the host's Wi-Fi) is told so at once or within seconds, with what to do: the same Wi-Fi, or one device's hotspot.
+- Joined devices show the host's game live (view, HUD, monsters, shots, doors, sounds, effects) and follow its level changes, restarts and loaded saves; they see its pause, its death, its tally and chapter texts (in their own language), and go back to their menu when its game is over.
+- A device too slow to answer is named on screen while the game waits for it, and dropped if it stays silent. A page sent to the background (a phone's locked screen) no longer holds the game, its player standing still; it picks up on its return, shown as away in the lobby and announced to the others.
+- A player whose link is lost keeps its seat until the end of the level: joining again under the same nickname gives back its player, equipment and scores.
+- With the fps readout on, every device shows its ping. A joined device's touch pad keeps only the menu and the map.
+
+## Cooperative
+
+- The pause menu's Multiplayer entry opens the running game to others, or turns a screen sharing into one, after a game settings screen (friendly fire); the WAD's Multiplayer screen also starts a new cooperative game, its first level already holding the multiplayer items, the lobby shown over it until Start.
+- Each joined device plays its own player with its full controls, drops in at its start during the level, leaves whenever it wants, and follows every level change.
+- Players see each other in their slot's colour (walking, shooting, hurt, dying, squashed when crouching) and as coloured arrows on the map; the lobby shows the colours; a player who leaves is named on screen for a moment. Shots, cries and falls are heard from where they happen; a pickup rings for its taker alone.
+- A dead player respawns at its start by pressing use, leaving its corpse; placed weapons and keys stay on the ground for everyone.
+- The tally gives each player's kills, items and secrets; the host saves and loads the game, the other players following it.
+
+## Deathmatch
+
+- The WAD's Multiplayer screen starts a new deathmatch through the same episode, difficulty, game settings and lobby screens.
+- Every player enters and respawns on a random deathmatch start, holding every key while the map's keys stay out; monsters are there or not as the settings say; every attack hurts the others; there is no save, load or cheat; the map never shows the other players.
+- The HUD shows the match clock (down to the time limit, or up without one) and every player's frags in slot order behind their colours, one's own in bold; a death by nothing counts against oneself.
+- The settings choose weapons that stay on the ground (extra ammo in Doom) or items that all come back after a while, in a fog and with a sound, except the strongest power-ups (`DoomItemRespawnQueue`).
+- A frag limit or a time limit ends the level, whose tally shows every player's frags against every other; each level starts once every player has built it; the match ends for everyone on the last level, or for the host once nobody is left to play against.
+
+## How it works
+
+- Pairing: `NetHostPairing` and `NetGuestPairing` exchange an invite and an answer as QR codes (`QrEncoder`, `QrScanner`); `NetReachability` judges the two address lists to explain a link that cannot open.
+- `DoomGame` asks two strategies, never the mode: the rules (`DoomSinglePlayerRules`, `DoomCoopRules`, `DoomDeathmatchRules`) and the device role.
+- `DoomMainRole` runs `DoomSimulation`; while it hosts, `NetTurnCycle` waits for every sub's command before simulating the next turn.
+- After each turn, `DoomNetStateCapture` builds a full state, `DoomNetStateCodec` encodes it once, and the same buffer goes to every sub.
+- `DoomSubRole` simulates nothing: `DoomReplicaApplier` poses the decoded state, then the sub sends its next command (`DoomNetCommandCodec`); every device rebuilds the level from its own WAD, so `DoomNetEntityIds` gives each entity the same id everywhere.
+- `DoomHostedSession` holds the main's session (mode changes, stop, kept seats); `DoomFollowedSession` makes a sub build each level the main sends.
+
+## Files
+
+| File | Role |
+|---|---|
+| `website/js/webapp/net/` | Generic network layer: links, pairing, sessions, lobby (`netLobby.js`), turn cycle (`netTurnCycle.js`) |
+| `website/js/webapp/qr/` | QR encoder, camera scanner, pairing view |
+| `website/js/doom/net/` | Doom protocol, sessions, state and command codecs, `doomReplicaApplier.js` |
+| `website/js/doom/doomMainRole.js` | Simulating device, turn cycle of the subs (`doomSubRole.js`: following device) |
+| `website/js/doom/doomHostedSession.js` | Main's session seen from its game (`doomFollowedSession.js`: the sub's) |
+| `website/js/doom/doomCoopRules.js` | Cooperative rules (`doomDeathmatchRules.js` beside it for deathmatch) |
