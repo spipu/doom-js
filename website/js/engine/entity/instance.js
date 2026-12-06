@@ -506,8 +506,10 @@ class Instance extends AbstractLoadedEntity {
      *                       defaultVariant}
      */
     populate(data) {
-        // Runtime spawns omit the key; consumers test against null
-        this.setCode(data.code ?? null);
+        // A code given to the loader stays when the data carries none
+        if ((data.code !== undefined) && (data.code !== null)) {
+            this.setCode(data.code);
+        }
         this._objectId                = ((typeof data.object === 'number') ? data.object : loader.objects().load(data.object));
         this._position                = data.position;
         this._restY                   = data.position[1];

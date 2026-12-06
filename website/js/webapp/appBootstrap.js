@@ -338,8 +338,7 @@ class AppBootstrap {
      * then the page reloads. Also refreshes the offline flag shown in the footer. A call made while a check is running
      * shares its answer.
      *
-     * @returns {Promise<boolean>} true when the update starts, false when the version is the same or the server
-     *                             unreachable
+     * @returns {Promise<boolean>} true when the update starts
      */
     checkForUpdate() {
         if (this.updateCheck === null) {
