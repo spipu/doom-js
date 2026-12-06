@@ -134,7 +134,7 @@ BenchBuildSuite.SUMMARY_SCRIPT = `((built, world) => {
     return {objects: objects, textures: textures, instances: instances, interactions: interactions, level: level};
 })`;
 
-// Its Hexen-format LINEDEFS are not read yet (NEXT-STEPS.md § Hexen): no level converts.
+// Its Hexen-format LINEDEFS are not read yet: no level converts.
 BenchBuildSuite.UNBUILT_WADS = ['hexen'];
 // Liquid levels built a second time with the water sheets: a sunk floor (Heretic)
 // and a raised line (Doom), each with a liquid lift or floor mover.

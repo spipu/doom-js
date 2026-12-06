@@ -505,10 +505,10 @@ class DoomTranslations {
                 es: 'Código fuente del proyecto:'
             },
             'help.about.licence': {
-                fr: 'Licence MIT — à l\'exception des graphismes de decals d\'impact et des textes de fin de chapitre, repris d\'UZDoom sous licence GPL v3, du synthétiseur musical libADLMIDI, embarqué sous licence LGPL v3, et de la police Oswald, sous licence SIL OFL 1.1.',
-                en: 'MIT licence — except the impact decal graphics and the end-of-chapter texts, taken from UZDoom under the GPL v3 licence, the libADLMIDI music synthesizer, embedded under the LGPL v3 licence, and the Oswald font, under the SIL OFL 1.1 licence.',
-                it: 'Licenza MIT — a eccezione della grafica dei segni d\'impatto e dei testi di fine capitolo, ripresi da UZDoom con licenza GPL v3, del sintetizzatore musicale libADLMIDI, incorporato con licenza LGPL v3, e del carattere Oswald, con licenza SIL OFL 1.1.',
-                es: 'Licencia MIT — salvo los gráficos de las marcas de impacto y los textos de fin de capítulo, tomados de UZDoom bajo licencia GPL v3, el sintetizador musical libADLMIDI, integrado bajo licencia LGPL v3, y la tipografía Oswald, bajo licencia SIL OFL 1.1.'
+                fr: 'Licence MIT — à l\'exception des graphismes de decals d\'impact et des textes de fin de chapitre, repris d\'UZDoom sous licence GPL v3, du synthétiseur musical libADLMIDI, embarqué sous licence LGPL v3, de la bibliothèque QR zxing-wasm, sous licences MIT, Apache-2.0 et BSD-3, et de la police Oswald, sous licence SIL OFL 1.1.',
+                en: 'MIT licence — except the impact decal graphics and the end-of-chapter texts, taken from UZDoom under the GPL v3 licence, the libADLMIDI music synthesizer, embedded under the LGPL v3 licence, the zxing-wasm QR library, under the MIT, Apache-2.0 and BSD-3 licences, and the Oswald font, under the SIL OFL 1.1 licence.',
+                it: 'Licenza MIT — a eccezione della grafica dei segni d\'impatto e dei testi di fine capitolo, ripresi da UZDoom con licenza GPL v3, del sintetizzatore musicale libADLMIDI, incorporato con licenza LGPL v3, della libreria QR zxing-wasm, con licenze MIT, Apache-2.0 e BSD-3, e del carattere Oswald, con licenza SIL OFL 1.1.',
+                es: 'Licencia MIT — salvo los gráficos de las marcas de impacto y los textos de fin de capítulo, tomados de UZDoom bajo licencia GPL v3, el sintetizador musical libADLMIDI, integrado bajo licencia LGPL v3, la biblioteca QR zxing-wasm, bajo licencias MIT, Apache-2.0 y BSD-3, y la tipografía Oswald, bajo licencia SIL OFL 1.1.'
             },
             'help.about.wads': {
                 fr: 'Aucun fichier WAD n\'est fourni. Utilisez un WAD libre comme Freedoom, ou vos propres fichiers dont vous détenez les droits — Doom et ses données de jeu restent la propriété de leurs ayants droit.',

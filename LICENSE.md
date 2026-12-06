@@ -1,7 +1,7 @@
 The MIT License (MIT)
 =====================
 
-Copyright © 2024 Laurent Minguet
+Copyright © 2026 Laurent Minguet
 
 Permission is hereby granted, free of charge, to any person
 obtaining a copy of this software and associated documentation
@@ -24,12 +24,19 @@ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
-Third-party assets exception
-----------------------------
+Third-party exceptions
+----------------------
 
-The files under `website/assets/uzdoom/` are **not** covered by the MIT
-license above. They are third-party impact-decal graphics taken from UZDoom
-(https://github.com/UZDoom/uzdoom) and are licensed under the **GNU General
-Public License v3**. See `website/assets/uzdoom/LICENSE.md` for the full license
-text and `website/assets/uzdoom/README.md` for provenance and attribution.
+The following files are **not** covered by the MIT license above:
 
+- `website/assets/uzdoom/`: impact-decal graphics and finale texts taken from
+  UZDoom (https://github.com/UZDoom/uzdoom), licensed under the **GNU General
+  Public License v3**. See its `LICENSE.md` for the full license text and its
+  `README.md` for provenance and attribution.
+- `website/lib/libadlmidi/`: the libADLMIDI-JS music synthesizer, licensed
+  under the **GNU Lesser General Public License v3**. See its `LICENSE.md` and
+  `README.md` for the full license text and the modifications.
+- `website/lib/oswald/`: the Oswald font, licensed under the **SIL Open Font
+  License 1.1**. See its `LICENSE.md` and `README.md`.
+- `website/lib/zxing-wasm/`: the zxing-wasm QR code library, under the MIT,
+  Apache-2.0 and BSD-3-Clause licenses of its components. See its `LICENSE.md`.

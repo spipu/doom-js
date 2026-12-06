@@ -1,43 +1,16 @@
 # Spipu-Doom
 
-Doom in the browser, in pure JavaScript — no framework, no build step, no server side.
+Doom in the browser, in pure JavaScript — no framework, no build step, no server side. Bring your own WAD — Doom, Doom II, Heretic, or the free Freedoom — and it is converted on the fly, entirely in the browser: levels, monsters, weapons, sounds and music as in the original. Play alone, or with up to four players in cooperative or deathmatch, their devices paired by QR code. Installable as a PWA, playable offline, with keyboard and mouse, a gamepad or touch controls; five save slots per WAD, and an automap revealed as you explore.
 
 **Play it: [doom.spipu.net](https://doom.spipu.net/)**
 
+![The main menu](doc/menu.jpg)
+
+Built on the Spipu3D engine and the PWA core of [3d-engine](https://github.com/spipu/3d-engine), copied as they are.
+
+## Description
+
 Spipu-Doom (`index.html`) ships as a PWA and converts **any Doom-format WAD on the fly, entirely in the browser**: WAD files are stored in IndexedDB, parsed in JS (geometry, textures, doors, lifts, switches, monsters, weapons, sounds and music) and turned directly into in-memory engine objects — no server-side conversion, no generated files. Everything game-specific lives in **game profiles** (Doom, Freedoom, **Heretic**…) auto-detected from the WAD content, so other Doom-engine games plug in without touching the converter.
-
-It runs on **Spipu3D** (`js/engine/`), the 3D engine written for it: renderer, FPS physics, entities, inputs and audio, with no knowledge of Doom whatsoever. The generic web-app layer (`js/webapp/`: bootstrap, storage, settings, translations, input devices, menu building blocks, network) is shared with the other Spipu PWAs. Both are copied unchanged from their reference repository, [spipu/3d-engine](https://github.com/spipu/3d-engine), which also holds the examples that drive the engine on other scenes.
-
-## Play
-
-Nothing to download and nothing to configure — the game runs in the page.
-
-1. **Install it** — worth doing on mobile, where the browser bars otherwise eat the screen. There is no in-app install button: the browser's own menu does it.
-   - **iOS / iPadOS** — use **Safari** (the option is unreliable in the other iOS browsers): tap the *Share* button, scroll down the sheet, *Add to Home Screen*, then *Add*. Launch it from the new icon. iOS ignores the landscape request, so turn the device to landscape yourself.
-   - **Android** — use **Chrome** (Edge and Samsung Internet work too): accept the install banner if it appears, otherwise *⋮* → *Install app* (older versions say *Add to Home screen*), then *Install*. It comes up in landscape on its own.
-   - **Desktop** — Chrome and Edge: the install icon in the address bar, or *⋮* → *Install*. Firefox has no PWA install; just play in the tab.
-2. **Add a WAD.** No game data ships with Spipu-Doom. [Freedoom](https://freedoom.github.io/) is free and BSD licensed: download it, unzip it, then load `freedoom1.wad` or `freedoom2.wad` with *Add a WAD file › Local file*. *By URL* takes any Doom-format WAD reachable over HTTP with CORS enabled. Doom, Doom II and Heretic WADs work the same way, if you own them.
-3. **Select the WAD**, then *New game* → episode (skipped when the WAD has only one) → skill, and play.
-
-Once it is installed and a WAD is stored, it needs no network at all: the app files are Service-Worker cached and the WAD lives in IndexedDB.
-
-It also **updates itself**: every launch checks for a new version and, when there is one, re-downloads the app whole before starting — nothing to reinstall, no cache to clear by hand. Stored WADs and saved games are untouched by an update.
-
-## Run it locally
-
-A modern browser (Chrome, Firefox, Edge) and any static HTTP server (Apache, Nginx, `python3 -m http.server`) — no build step, nothing server side:
-
-```bash
-python3 -m http.server 8080 --directory website
-```
-
-Then open `http://localhost:8080` and follow steps 2 and 3 above.
-
-## Non-regression bench
-
-`node bench/run.js` replays, in Node and without a browser, the conversion of every level of the WADs found in `.source/wad/`, scripted runs of the simulation and the network codecs, and compares their fingerprints to the golden files committed in `bench/golden/`. A difference names the level or scenario that changed; `--update` records a wanted change in the same commit as its cause. `--suite build|simulation|codecs` and `--wad <name>` narrow a run.
-
-## Features
 
 - **WAD list**: stored WADs persist in IndexedDB across sessions and updates; the selected one's detail (version, size, date added) beside the list with a *Play* button — on a touch screen a first tap selects a WAD, a second opens it —; *Add a WAD file* opens a choice between an address and a local file; delete with confirmation. Each WAD is listed under the game, edition and version of the known official releases, recognised by file hash (Doom 1 - Ultimate v1.9, Doom 2 - Plutonia, Freedoom - Phase 2 v0.13.0…), the file name standing in for an unrecognised file; a SHA-256 fingerprint of the file, computed at import, is by which multiplayer devices check they play the same WAD, a refusal naming the host's WAD. Importing a file already stored, or an older release of a stored game, is refused with the reason; a newer release of the same line updates the stored WAD (a re-release such as Unity or BFG is added alongside the original) after a confirmation naming both versions, keeping its saves — those on a level the update changed restart from that level's beginning with their equipment, those on a level it removed are deleted. A Join a game button pairs with a host and finds by itself which stored WAD it plays, saying when it is missing or held in another version. Mouse, keyboard, gamepad and touch drive every menu the same way.
 - **WAD menu & game flow**: over the WAD's own title picture, *Continue* (its latest save), *New game*, *Load game*, *Multiplayer*, *Options*, *About*, *Quit*, with *Report a bug* (the GitHub issues page) in the corner — then the episodes actually present in the WAD (the choice skipped for a single one) and the five vanilla skills plus a pacifist skill 0 — the normal-skill world, but the monsters never attack — with the original per-skill rules.
@@ -70,6 +43,25 @@ Then open `http://localhost:8080` and follow steps 2 and 3 above.
 - **Translation (en / fr / it / es)**: every user-facing text goes through a translation catalog addressed by code, the finale texts included; locale-dependent formats go through `Intl`.
 - **Robustness**: a failed level build reports its cause and returns to the WAD list; a stored setting that no longer matches what its declaration allows is repaired at startup (a text setting keeps what its sanitising accepts, any other falls back to its default); every menu screen shows the aggregated version, the webapp stats and the copyright.
 
+## How to install
+
+Worth doing on mobile, where the browser bars otherwise eat the screen. There is no in-app install button: the browser's own menu does it.
+
+- **iOS / iPadOS** — use **Safari** (the option is unreliable in the other iOS browsers): tap the *Share* button, scroll down the sheet, *Add to Home Screen*, then *Add*. Launch it from the new icon. iOS ignores the landscape request, so turn the device to landscape yourself.
+- **Android** — use **Chrome** (Edge and Samsung Internet work too): accept the install banner if it appears, otherwise *⋮* → *Install app* (older versions say *Add to Home screen*), then *Install*. It comes up in landscape on its own.
+- **Desktop** — Chrome and Edge: the install icon in the address bar, or *⋮* → *Install*. Firefox has no PWA install; just play in the tab.
+
+## How to play
+
+Nothing to download and nothing to configure — the game runs in the page.
+
+1. **Add a WAD.** No game data ships with Spipu-Doom. [Freedoom](https://freedoom.github.io/) is free and BSD licensed: download it, unzip it, then load `freedoom1.wad` or `freedoom2.wad` with *Add a WAD file › Local file*. *By URL* takes any Doom-format WAD reachable over HTTP with CORS enabled. Doom, Doom II and Heretic WADs work the same way, if you own them.
+2. **Select the WAD**, then *New game* → episode (skipped when the WAD has only one) → skill, and play.
+
+Once it is installed and a WAD is stored, it needs no network at all: the app files are Service-Worker cached and the WAD lives in IndexedDB.
+
+It also **updates itself**: every launch checks for a new version and, when there is one, re-downloads the app whole before starting — nothing to reinstall, no cache to clear by hand. Stored WADs and saved games are untouched by an update.
+
 ## Controls
 
 Keyboard defaults below are **physical key positions** (WASD = ZQSD on an AZERTY layout) and every one of them can be remapped in the Options modal (from a WAD's menu), one key per action — except `ESC`, the fixed pause key. The gamepad defaults below fit a PlayStation 5 pad; its buttons (pause included) and its four stick axes can be remapped the same way, one button or axis per action.
@@ -93,132 +85,73 @@ Keyboard defaults below are **physical key positions** (WASD = ZQSD on an AZERTY
 
 The gamepad is only visible to the page after a button has been pressed on it (browser privacy rule); it then takes priority over keyboard+mouse. Touch-only devices select the virtual gamepad (see **Inputs** above). The **Device** line of Options > Controls keeps this automatic choice or forces one of the devices available, and lists the settings of the device in use. On iOS the touch mapping and the menus stay aligned with the display across device rotation.
 
-## The Spipu3D engine
+## Run it locally
 
-`js/engine/` is a standalone 3D engine with no external dependency: it renders textured, lit 3D objects entirely in the browser through the HTML5 `<canvas>` API, and carries a full FPS physics engine (collision detection, gravity, jumping, crouching, animated objects) for one or several users sharing a world, each moved by its own command and blocking the others. It never depends on `js/doom/`: it exposes parameterisable primitives (depth shading, per-instance light and render offset, external forces, screen sprites…) that the game layer feeds with its own constants.
+A modern browser (Chrome, Firefox, Edge) and any static HTTP server (Apache, Nginx, `python3 -m http.server`) — no build step, nothing server side:
 
-It also animates skeletal characters: models read from glTF 2.0 files (a skeleton, a skinned mesh, clips and their events, sockets for held objects), played with cross-fades from one clip to the next, moved by root motion (the clips' own travel, so the feet do not slide), objects held in a hand following it.
+```bash
+python3 -m http.server 8080 --directory website
+```
 
-Four rendering modes are available, selectable in the game from the **Display** options page:
+Then open `http://localhost:8080` and follow the steps of *How to play* above.
 
-| Mode | Description |
-|---|---|
-| `webgl` | WebGL — GPU shaders, z-buffer, texture mapping (default, falls back to `full` if unavailable) |
-| `full` | Per-pixel z-buffer with Gouraud shading and texture mapping |
-| `flat` | Painter's algorithm with flat shading — one colour per face, the average colour of its texture dimmed by the sector light — on a neutral grey backdrop without sky |
-| `fast` | Wireframe — no lighting, canvas 2D paths only, on the same grey backdrop |
+## Checks
 
-In the two textureless modes the game paints enemies red, every pickup blue — keys included, and the exploding barrel counts as a body — every moving part (doors, lifts, floors, stairs) yellow and the switches magenta, so a scene stays readable without its sprites. Both draw the whole frame in one depth-sorted pass, so a body behind a wall stays behind it instead of being painted over the map.
+Run from the repository root, in Node, without a browser, on the WADs found in `.source/wad/`:
 
-Whatever the mode, instances are frustum-culled in camera space before any per-vertex work; the static level map is one single object, always drawn whole.
+```bash
+node bench/run.js                             # every suite, against the golden files of bench/golden/
+node bench/run.js --suite build               # one suite
+node bench/run.js --wad Doom1 --wad heretic   # some WADs only
+node bench/run.js --update                    # records a wanted change, in the same commit as its cause
+```
 
-## Architecture
+A difference names the level or scenario that changed.
 
-The static collision geometry is indexed once per level in a uniform XZ spatial grid, so every floor/wall/ray query only tests the triangles of the cells it touches. Dynamic movers stay on a linear scan.
+- `anomalies` — every level converted, then searched for what the converter left out: faces without a texture, animated textures left still, missing textures and sprites, switch images that cannot toggle, specials no table handles, inexact flat triangulations.
+- `build` — every level of every WAD converted as the game does, fingerprinted on what the loader holds afterwards, plus a few liquid levels built again with their water sheets.
+- `codecs` — turn states and commands encoded as the main does, decoded as a sub does and re-encoded: the bytes must match.
+- `net` — the network layer: compact signal, pairing envelope, chunked messages, reachability verdicts and lobby seats.
+- `perf` — call counts of the simulation's hot paths along the standard scenarios.
+- `progression` — per level, its exits, finales, music and name; per WAD, its title and version.
+- `replica` — a main and a sub through the turn cycle in every mode: the state the sub re-captures must equal the one it received.
+- `save` — a save captured half-way through a scenario, restored on a rebuilt level and played on; its drift from the uninterrupted run is recorded.
+- `simulation` — scripted scenarios driven frame by frame, fingerprinted on the player's trace and on the save captured at the end.
+- `static` — the translation catalogs complete in every language with the same placeholders, every code used and resolvable, `js/libBootstrap.json` consistent with the disk.
+
+## Tree
 
 ```
-bench/                        Non-regression bench: Node runner, app context, suites (build, simulation, codecs) and their golden fingerprints
-website/
-├── index.html                Spipu-Doom shell (PWA)
-├── appServiceWorker.js       Service Worker — cache-first, offline (must stay at webroot: SW scope)
-├── ping.json                 Install/update/start tracking json — hit only
+bench/                        Non-regression bench run in Node (bench/run.js)
+├── golden/                   The golden fingerprints, committed with the change that causes them
+├── lib/                      The game loaded in Node: level builds, simulation and replica runs, fingerprints
+└── suite/                    The suites: build, simulation, codecs, network, replica, saves, progression, static, anomalies, performance
+doc/                          Screenshot shown in this README
+website/                      The application, served as it is
+├── assets/
+│   ├── spipu/                Our own graphics: the generic splash masks, colourised at level load
+│   └── uzdoom/               UZDoom impact-decal graphics + finale texts (GPL v3 — own LICENSE.md + README.md)
 ├── css/                      Shell + doom menu theme; webapp/: the structure of the generic menus
-├── assets/uzdoom/            UZDoom impact-decal graphics + finale texts (GPL v3 — own LICENSE.md + README.md)
-├── assets/spipu/             Our own graphics: the generic splash masks, colourised at level load
-├── lib/libadlmidi/           Vendored libADLMIDI-JS OPL3 synthesizer (LGPL v3 — own LICENSE.md + modification README.md)
-├── lib/zxing-wasm/           Vendored zxing-wasm QR code reader and writer (MIT, Apache-2.0, BSD-3 — own LICENSE.md + README.md)
-├── lib/oswald/               Vendored Oswald font of the menus (SIL OFL 1.1 — own LICENSE.md + README.md)
-└── js/
-    ├── libBootstrap.json     The game's bootstrap definition: version + every file it loads (engine, webapp, doom)
-    ├── main.js               Entry point
-    ├── webapp/               Generic webapp layer — bootstrap/versioning, IndexedDB wrapper with versioned schema upgrades, persistent settings, translation catalog, content hash, wake lock
-    │   ├── input/               Raw input devices: keyboard, mouse, gamepad with rebindable actions, virtual touch gamepad laid out by the page
-    │   ├── menu/                Building blocks of DOM menus: letterboxed display, list navigation (mouse, keyboard, gamepad), modals, settings pages, on-screen keyboard, their texts
-    │   ├── net/                 Peer-to-peer network layer — WebRTC and loopback links, compact signals, pairing codes and flows, messages, ping, star sessions
-    │   └── qr/                  QR code writing, camera scanning, camera probe and the pairing view (code shown, code read)
-    ├── doom/                 The Spipu-Doom game
-    │   ├── doomGame.js          Level lifecycle, game loop, menus of the running game, tally
-    │   ├── doomHostedSession.js The session a game hosts for other devices: opened from the pause or the Multiplayer screen, stopped, its lost players' seats
-    │   ├── doomFollowedSession.js  A game following another device's session: the levels it sends, its mode changes, its end
-    │   ├── doomUser.js          Player equipment state
-    │   ├── doomPlayer.js        One player across its levels: its body, its weapon, the equipment it enters and carries
-    │   ├── doomPlayerBody.js    A player's visible body in cooperative, as the others see it
-    │   ├── doomPlayerBodies.js  The players' bodies of a level and the corpses the dead ones leave
-    │   ├── doomPlayerSpawner.js Where a player's body spawns: its own start, a free one, a random deathmatch start
-    │   ├── doomInertInstance.js An instance born in play that nothing touches (body replica, shot, effect, decal)
-    │   ├── doomSessionNotice.js The message a session shows over the game (waiting, host paused, respawn prompt, player left)
-    │   ├── doomPlayerRoster.js  The players of a game, the local one among them
-    │   ├── doomLevelLoader.js   The level build every device runs: the converted world and the visual banks it shows
-    │   ├── doomSimulation.js    The level's world and the tic that moves it from one command per player: monsters, projectiles, saves
-    │   ├── abstractGameRole.js  What a device does with the game it shows: the contract DoomGame drives, one implementation per kind of device
-    │   ├── doomMainRole.js      The role of the device that simulates: the simulation and what only that device does
-    │   ├── doomSubRole.js       The role of a device that follows another's game: applies each turn state and answers it
-    │   ├── doomLevelStats.js    The level's statistics: secrets, kills and items found against their totals, per player too, the frags, level time and match clock
-    │   ├── doomTurnEvents.js    Every one-shot event of a turn (sounds, effects, decals, teleports), emitted by the simulation
-    │   ├── doomTurnEventPlayer.js  How a device plays those events
-    │   ├── doomItemRules.js     What pickups, the starting loadout and the cheat give to a player
-    │   ├── doomPickupSpawner.js  Brings a map pickup back into the level, the same on every device
-    │   ├── doomItemRespawnQueue.js  The deathmatch items waiting to come back
-    │   ├── doomGameRules.js     The mode-dependent questions (things built, spawn spots and keys, death menu or respawn, saves, cheat, screen sharing, cooperative, items staying, friendly fire, frags, players on the map)
-    │   ├── doomSinglePlayerRules.js  Their single-player answers
-    │   ├── doomCoopRules.js     Their cooperative answers
-    │   ├── doomDeathmatchRules.js  Their deathmatch answers
-    │   ├── doomPresentation.js  What a device shows of the game through one player: screen, HUD, weapon overlay, view effects, sound
-    │   ├── doomDatabaseSchema.js  The versions of the game's database, upgraded at start-up
-    │   ├── doomSettings.js      Persistent settings (IndexedDB)
-    │   ├── doomTranslations.js  Every user-facing text (en + fr + it + es)
-    │   ├── doomFinaleTexts.js   Finale-text catalogs of the games (loaded from assets/)
-    │   ├── doomImageAssets.js   Source pixels of every PNG drawn from outside the WAD (decals, splash masks)
-    │   ├── save/                Save slots + level snapshot (deterministic rebuild + state patch)
-    │   ├── sound/               Game audio: WAD sound loading, logical-name catalog (profile SNDINFO tables), music orchestration
-    │   ├── object/              Immutable definitions (weapons, ammo, items, decorations, thing and item catalogs)
-    │   ├── monster/             Monster system: defs, 35 Hz driver, locomotion, senses, attacks, damage, boss deaths, the Icon of Sin, and the drawable body views with their renderer
-    │   ├── automap/             Level map: line model, state, and the vanilla BSP reveal
-    │   ├── hud/                 Game HUD + debug overlay + automap layer
-    │   ├── menu/                DOM menu screens and modals of the game (WAD list and its add-a-WAD modal, WAD menu, episodes, difficulty, multiplayer, options and controls, pause and its multiplayer sub-menu, death, tally, save slots; pairing and lobby come from webapp/)
-    │   ├── net/                 Multiplayer of the game, over the session of webapp/net/: its protocol and invite (the WAD), its main and sub sessions, the replicated turn state and commands with their binary codecs, the replica applier
-    │   ├── weapon/              Weapon machinery: psprite machine, hitscan, projectiles, effects, decals, and the drawable weapon and projectile views with their renderers
-    │   └── wad/                 WAD reading + IndexedDB storage, game profiles (profile/), on-the-fly converter (convert/)
-    └── engine/               Spipu3D — the game-agnostic 3D engine
-        ├── engine3d.js          Viewport, lights, render loop, frustum culling
-        ├── collision.js         FPS physics: spatially indexed triangles, box blockers, mover pressure
-        ├── spatialGrid.js       Uniform XZ grid over a static triangle set
-        ├── entity/              Object3d, Billboard, Instance (keyframes/triggers/cycles), User, UserCommand, World, external forces
-        ├── input/               FPS controller over the webapp devices: game actions, gamepad and touch layouts, and the command sampler
-        ├── interaction/         Interaction bases (switch modes once/timed/toggle)
-        ├── loader/              URL or in-memory loaders (textures, objects, instances, interactions, world)
-        ├── sound/               Audio primitives: shared AudioContext with music/effects buses, in-memory PCM samples, tone synthesis, music player over a swappable synth contract
-        ├── hud/                 HUD bases (debug overlay, screen flash)
-        └── renderer/            webgl / full / flat / fast renderers
+├── icon/                     The standard icon set
+├── js/
+│   ├── doom/                 The Spipu-Doom game: level lifecycle and loop, sessions, players and their bodies, simulation, rules of each mode, presentation, settings, texts (en + fr + it + es)
+│   │   ├── automap/          Level map: line model, state, and the vanilla BSP reveal
+│   │   ├── hud/              Game HUD + debug overlay + automap layer
+│   │   ├── menu/             DOM menu screens and modals of the game (WAD list and its add-a-WAD modal, WAD menu, episodes, difficulty, multiplayer, options and controls, pause, death, tally, save slots)
+│   │   ├── monster/          Monster system: defs, 35 Hz driver, locomotion, senses, attacks, damage, boss deaths, the Icon of Sin, and the drawable body views with their renderer
+│   │   ├── net/              Multiplayer of the game, over the session of webapp/net/: its protocol and invite (the WAD), its main and sub sessions, the replicated turn state and commands with their binary codecs, the replica applier
+│   │   ├── object/           Immutable definitions (weapons, ammo, items, decorations, thing and item catalogs)
+│   │   ├── save/             Save slots + level snapshot (deterministic rebuild + state patch)
+│   │   ├── sound/            Game audio: WAD sound loading, logical-name catalog (profile SNDINFO tables), music orchestration
+│   │   ├── wad/              WAD reading + IndexedDB storage, game profiles (profile/), on-the-fly converter (convert/)
+│   │   └── weapon/           Weapon machinery: psprite machine, hitscan, projectiles, effects, decals, and the drawable weapon and projectile views with their renderers
+│   ├── engine/               Spipu3D 3D engine (copy of 3d-engine)
+│   └── webapp/               PWA core: bootstrap, storage, settings, translations, inputs, menus, network (copy of 3d-engine)
+└── lib/
+    ├── libadlmidi/           Vendored libADLMIDI-JS OPL3 synthesizer (LGPL v3 — own LICENSE.md + modification README.md)
+    ├── oswald/               Vendored Oswald font of the menus (SIL OFL 1.1 — own LICENSE.md + README.md)
+    └── zxing-wasm/           Vendored zxing-wasm QR code reader and writer (MIT, Apache-2.0, BSD-3 — own LICENSE.md + README.md)
 ```
-
-## In-memory loading
-
-The engine loaders accept either URLs or in-memory data (used by the WAD converter):
-
-```javascript
-loader.reset();
-loader.beginBatch();                                    // suspends the global finalize check
-const texId = loader.textures().loadFromData(null, imageData);          // ImageData
-const objId = loader.objects().loadFromData('map', {textures, points, faces});
-loader.instances().loadFromData(null, {...instanceData, object: objId});
-loader.interactions().loadFromData(new DoomSwitchInteraction(...));
-loader.world().loadFromData(definition);                // user, background, lights
-loader.setCallback(init);
-loader.endBatch();                                      // finalizes everything once, fires init
-```
-
-## Webapp bootstrap
-
-The game is loaded by the generic `appBootstrap` (global instance) from one `libBootstrap.json`-style definition (`{version, files: {assets, css, js}}`): `js/libBootstrap.json`, which lists every file it uses. A change of its version triggers a full update — in PWA mode the Service Worker clears its cache and re-downloads everything; in classic mode the page reloads with `?v=` cache-busted URLs (`appBootstrap.buildUrl`). How a page drives the engine is shown by the examples of [spipu/3d-engine](https://github.com/spipu/3d-engine).
-
-## Versioning
-
-After any file change, increment the `version` of `js/libBootstrap.json`. This drives both the PWA cache refresh and the classic-mode cache busting. A file of `js/engine/` or `js/webapp/` is changed in [spipu/3d-engine](https://github.com/spipu/3d-engine) first, then copied here unchanged.
-
-## Next steps
-
-The upcoming work is tracked in [./NEXT-STEPS.md](./NEXT-STEPS.md).
 
 ## License
 
@@ -226,5 +159,5 @@ This program is distributed under the MIT License — see the [./LICENSE.md](./L
 
 * the `website/assets/uzdoom/` directory (impact-decal graphics and finale texts taken from UZDoom), distributed under the GPL v3, with its own LICENSE.md and attribution README.
 * the `website/lib/libadlmidi/` directory (the vendored libADLMIDI-JS music synthesizer), distributed under the LGPL v3, with its own LICENSE.md and attribution README.
-* the `website/lib/zxing-wasm/` directory (the vendored QR code library), distributed under the MIT, Apache-2.0 and BSD-3-Clause licences of its three components, all permissive, with its own LICENSE.md.
 * the `website/lib/oswald/` directory (the Oswald font of the menus), distributed under the SIL Open Font License 1.1, with its own LICENSE.md and attribution README.
+* the `website/lib/zxing-wasm/` directory (the vendored QR code library), distributed under the MIT, Apache-2.0 and BSD-3-Clause licences of its three components, all permissive, with its own LICENSE.md.
