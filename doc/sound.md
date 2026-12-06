@@ -15,8 +15,8 @@ The game layer (`website/js/doom/sound/`) fills it from the selected WAD and dec
 - `DoomSoundCatalog` resolves a logical sound name to a lump, with aliases, random picks and per-sound limits.
 - `DoomSoundListener` is the player's ear: it turns distance and angle into gain and stereo pan, per game.
 - `SoundEffectPlayer` plays each sound on a channel (source, gain, pan) and limits how many play at once.
-- The game emits sounds as turn events (`DoomTurnEvents`); `DoomTurnEventPlayer` plays them through `doomSound`.
-- `DoomMoverSounds` voices doors, lifts and floors from the engine's motion-change hook.
+- The simulation emits most sounds as turn events (`DoomTurnEvents`); `DoomTurnEventPlayer` plays them through `doomSound`.
+- `DoomMoverSounds` voices doors, lifts, floors and ceilings from the engine's motion-change hook, calling `doomSound` directly.
 - `DoomAmbientSounds` runs looping ambient points and Heretic's ambient scheduler on `DoomSoundSequencePlayer`.
 - Monster sounds come from the profile (`monsterSounds()`); `setPaused()` freezes the effects with the pause.
 - The menus use light synthesized clicks (`SoundSynth`, `UI_TONES`), never a WAD lump, so they do not depend on the WAD.
@@ -30,7 +30,7 @@ The game layer (`website/js/doom/sound/`) fills it from the selected WAD and dec
 - The engine defines the `SoundMusicSynth` contract; `SoundMusicSynthAdlMidi` is the only class that touches the library.
 - `SoundMusicPlayer` plays one track at a time and fades out a leaving song over 500 ms.
 - Title music plays on the WAD menu (`playMenuMusic()`, lumps from the profile's `menuMusicLumps()`).
-- In game, each level plays its own song: `WadMapInfo.musicLumpsFor()` applies the vanilla reuse rules and UMAPINFO.
+- In game, each level plays its own song: `WadMapInfo.musicLumpsFor()` returns the profile's `levelMusicLumps()` (vanilla reuse rules), or the UMAPINFO music.
 - The intermission theme plays over the tally (`playIntermissionMusic()`); the story screens play the finale song (`playFinaleMusic()`).
 - Two live volume settings, music and effects, drive the two buses of `SoundEngine`, owner of the page's AudioContext.
 

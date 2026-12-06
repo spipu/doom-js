@@ -10,8 +10,8 @@ Up to four devices play together by scanning QR codes both ways: a direct WebRTC
 - A device that cannot reach the host (another network, such as mobile data against the host's Wi-Fi) is told so at once or within seconds, with what to do: the same Wi-Fi, or one device's hotspot.
 - Joined devices show the host's game live (view, HUD, monsters, shots, doors, sounds, effects) and follow its level changes, restarts and loaded saves; they see its pause, its death, its tally and chapter texts (in their own language), and go back to their menu when its game is over.
 - A device too slow to answer is named on screen while the game waits for it, and dropped if it stays silent. A page sent to the background (a phone's locked screen) no longer holds the game, its player standing still; it picks up on its return, shown as away in the lobby and announced to the others.
-- A player whose link is lost keeps its seat until the end of the level: joining again under the same nickname gives back its player, equipment and scores.
-- With the fps readout on, every device shows its ping. A joined device's touch pad keeps only the menu and the map.
+- In cooperative and deathmatch, a player whose link is lost keeps its seat until the end of the level, unless a newcomer finds no free slot: joining again under the same nickname gives back its player and scores, and its equipment if it was alive.
+- With the fps readout on, a joined device shows its ping to the host, and the host the worst ping of its players. A joined device's touch pad keeps only the menu and the map.
 
 ## Cooperative
 
@@ -26,15 +26,15 @@ Up to four devices play together by scanning QR codes both ways: a direct WebRTC
 - The WAD's Multiplayer screen starts a new deathmatch through the same episode, difficulty, game settings and lobby screens.
 - Every player enters and respawns on a random deathmatch start, holding every key while the map's keys stay out; monsters are there or not as the settings say; every attack hurts the others; there is no save, load or cheat; the map never shows the other players.
 - The HUD shows the match clock (down to the time limit, or up without one) and every player's frags in slot order behind their colours, one's own in bold; a death by nothing counts against oneself.
-- The settings choose weapons that stay on the ground (extra ammo in Doom) or items that all come back after a while, in a fog and with a sound, except the strongest power-ups (`DoomItemRespawnQueue`).
-- A frag limit or a time limit ends the level, whose tally shows every player's frags against every other; each level starts once every player has built it; the match ends for everyone on the last level, or for the host once nobody is left to play against.
+- The settings choose weapons that stay on the ground (extra ammo in Doom) or map items that all come back after a while, in a fog and with a sound, except the strongest power-ups (`DoomItemRespawnQueue`).
+- A frag limit or a time limit ends the level, whose tally shows every player's frags against every other; each level starts once every player already in the match has built it, or is dropped after a minute; the match ends for everyone on the last level, or for the host once nobody is left to play against.
 
 ## How it works
 
 - Pairing: `NetHostPairing` and `NetGuestPairing` exchange an invite and an answer as QR codes (`QrEncoder`, `QrScanner`); `NetReachability` judges the two address lists to explain a link that cannot open.
 - `DoomGame` asks two strategies, never the mode: the rules (`DoomSinglePlayerRules`, `DoomCoopRules`, `DoomDeathmatchRules`) and the device role.
-- `DoomMainRole` runs `DoomSimulation`; while it hosts, `NetTurnCycle` waits for every sub's command before simulating the next turn.
-- After each turn, `DoomNetStateCapture` builds a full state, `DoomNetStateCodec` encodes it once, and the same buffer goes to every sub.
+- `DoomMainRole` runs `DoomSimulation`; while it hosts, `NetTurnCycle` waits for the command of every sub that has built the level and is not away before simulating the next turn.
+- After each turn, `DoomNetStateCapture` builds a full state, `DoomNetStateCodec` encodes it once, and the same buffer goes to each of those subs.
 - `DoomSubRole` simulates nothing: `DoomReplicaApplier` poses the decoded state, then the sub sends its next command (`DoomNetCommandCodec`); every device rebuilds the level from its own WAD, so `DoomNetEntityIds` gives each entity the same id everywhere.
 - `DoomHostedSession` holds the main's session (mode changes, stop, kept seats); `DoomFollowedSession` makes a sub build each level the main sends.
 

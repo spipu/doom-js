@@ -2,14 +2,14 @@
 
 [← Documentation](./README.md)
 
-Exits follow the vanilla progression, secret exits included, with `UMAPINFO` overrides honoured.
-Each exit opens a tally modal (time, enemies, items, secrets), then the game's own chapter text
-when a chapter ends, then the next level.
+Exits follow the vanilla progression, secret exits included, with `UMAPINFO` overrides honoured. Each exit opens a tally modal
+(time, enemies, items, secrets), then the game's own chapter text when a chapter ends, then the next level.
 
 ## Exits
 
-- Exit specials: switch 11 (normal) and 51 (secret), walk-over 52 (normal) and 124 (secret).
+- Exit specials, as internal codes after the profile's translation (Heretic's 105 becomes 124): switch 11 (normal) and 51 (secret), walk-over 52 (normal) and 124 (secret).
 - `WadSwitchBuilder` and `WadWalkTriggerBuilder` mark them; `DoomSwitchInteraction` and `DoomWalkTriggerInteraction` call the exit callback.
+- Damage sector 11 also exits (normal) once the player's health is 10 or less.
 - The callback reaches `DoomGame._onLevelExit(secret)`, which shows the tally.
 - After the last level, the game goes back to the menu.
 
@@ -19,6 +19,7 @@ when a chapter ends, then the next level.
 - Defaults follow the vanilla rules on level codes; per-game slots come from the profile's `progressionRules`.
 - ExMy: secret exit goes to ExM9, ExM9 returns to its episode, the normal exit of ExM8 ends the game.
 - MAPxx: secret exit goes to MAP31, then MAP32; both return to MAP16; MAP30 ends the game.
+- The profile's `explicitRoutes` override these patterns (Heretic's E6M3 loops back to E6M1).
 - Other levels follow lump order; a target absent from the WAD also falls back to lump order.
 - A `UMAPINFO` lump overrides the defaults field by field (next maps, end of game, level name, texts).
 
@@ -26,16 +27,16 @@ when a chapter ends, then the next level.
 
 - `DoomLevelStats` counts kills, items, secrets and level time.
 - `MenuModal.tally` shows the title, the time and one bar per score.
-- The title reads "Level … finished!", "Episode finished!" or "Game over!".
+- The title reads "Level … finished!" (or the code and name when the level has a name), "Episode finished!" or "Game over!".
 - In multiplayer, the scores become a table per player (frags in deathmatch).
 
 ## Chapter texts
 
 - `WadMapInfo.finaleFor` says if a chapter ends, from the profile's clusters or the `UMAPINFO` texts.
-- `DoomGame._finaleText` picks the text: the WAD's own text when it tells its own story, else the translated catalog.
+- `DoomGame._finaleText` picks the text, then `DoomFinaleTexts.reflow` joins the wrapped lines of each paragraph.
 - Order: `UMAPINFO`, then the WAD's `DEHACKED` strings (`WadDehackedStrings`), then the game catalog.
-- `DoomFinaleTexts` loads the catalogs of every profile (`finaleAssets()`) and reflows the lines.
-- `MenuModal.finale` shows the text with one button.
+- `DoomFinaleTexts` loads at startup the catalog of each profile that declares one (`finaleAssets()`).
+- `MenuModal.finale` shows the text with one button; a sub device shows it without the button.
 
 ## Files
 

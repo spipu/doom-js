@@ -12,8 +12,8 @@ generic: each monster's stats and states come from the game profile.
   chance...) and its state machine, transcribed from the original zscript actors.
 - `DoomMonsterDef` turns that table into immutable `DoomMonsterState` frames (sprite, tics,
   action, next state); `DoomMonsterCatalog` finds the def of a map thing number.
-- `skillRules()` gives the rules per skill: skill 5 is complete (fast monsters, instant
-  reaction, respawn); `monsterDamageRules()` and `bossActions()` hold the rest.
+- `skillRules()` gives the rules per skill: skill 5 has fast monsters and instant reaction,
+  plus respawn in the Doom family; `monsterDamageRules()` and `bossActions()` hold the rest.
 
 ## Runtime: from a tic to an attack
 
@@ -28,15 +28,15 @@ generic: each monster's stats and states come from the game profile.
 - Attacks reuse the player's systems: `DoomHitscan`, `DoomProjectileSystem` and the shared
   damage pipeline, with `DoomMonsterTrace` finding the bodies a ray meets.
 - `DoomMonsterDamage` is that pipeline, for monsters, barrels and the player alike: blood,
-  health, thrust, then pain or death. The hit body turns on its attacker: infighting.
+  thrust, health, then pain or death. The hit body turns on its attacker: infighting.
 
 ## Bosses, movers and display
 
 - `DoomBossDeath` fires the map action of a boss when the last one of its kind dies.
 - `DoomBossBrain` drives Doom II's Icon of Sin: which spot each cube flies to, what it hatches.
 - `DoomMoverPressure` lets doors, lifts and crushers press the bodies like they press the player.
-- Each body writes a `DoomBodyView`; `DoomBodyRenderer` draws the right one of the eight
-  rotations, lit by its sector, and `DoomBodyGlide` smooths the motion between tics.
+- Each body writes a `DoomBodyView`; `DoomBodyRenderer` draws the right one of its rotations
+  (one or eight), lit by its sector, and `DoomBodyGlide` smooths the motion between tics.
 
 ## Files
 

@@ -9,12 +9,12 @@ Sector effects (damage, lights, pushes, secrets) each run as one interaction per
 
 - Doors: manual, remote, key-locked and timed, with per-side and per-key activation.
 - Lifts, rising floors, stairs, perpetual platforms, moving ceilings, crushers and the donut.
-- A fixed-height raise lifts the floor again at each trigger, up to the ceiling; every trigger aims from where the floor and its neighbours currently are.
+- A fixed-height raise lifts the floor again at each trigger, up to the ceiling; fixed-height and next-higher-floor triggers aim from the live floor heights.
 - A switch pressed on a busy floor stays unspent: it is used only when its action really starts.
 - Movers crush, reopen or stall against whoever blocks them.
 - Wall textures stay pegged as the original draws them: a floor-pegged wall or switch rides its floor, an unpegged riser stays pinned to the world.
 - Sector effects: damaging floors, floor mutations ("+change"), scrolling walls, dynamic lights, distance shading, secret counting.
-- Lines and switches turn rooms dark, light them up or set them strobing.
+- Walk-over lines turn rooms dark, light them up or set them strobing; switches only light them up or turn them dark.
 - Heretic pushes (wind, conveyors, ice) act on the player and on monsters.
 
 ## How it is built
@@ -30,12 +30,12 @@ Sector effects (damage, lights, pushes, secrets) each run as one interaction per
 ## How it runs
 
 - `DoomSwitchInteraction` presses a switch, swaps its SW1/SW2 texture, and changes nothing (no swap, no sound, not spent) when no target took the action.
-- `DoomWalkTriggerInteraction` and `DoomTeleportInteraction` fire when an actor really crosses the line.
+- `DoomWalkTriggerInteraction` and `DoomTeleportInteraction` fire when a player really crosses the line; `DoomMonsterSystem` fires the lines monsters cross.
 - `DoomGunTriggers.onTrace` tests hitscan traces against gunfire lines; `DoomBossDeath` fires the profile's `bossActions()` on the last boss death.
 - Line actions that move nothing (lights) go through `DoomLineActions`, which binds an action name to its handler.
-- `DoomSectorDamageInteraction`, `DoomSecretInteraction` and `DoomSectorPushInteraction` ask `DoomSectorZones` which sector is under the feet.
+- `DoomSectorDamageInteraction`, `DoomSecretInteraction` and `DoomSectorPushInteraction` ask `DoomSectorZones` which sector an actor is in.
 - `DoomSectorLightInteraction` runs the light effects, sector by sector.
-- `DoomMoverPressure` applies the same crush, reverse or stall rules to monsters and corpses; `DoomMoverSounds` plays the mover sounds.
+- `DoomMoverPressure` gives monsters the player's crush, reverse or stall rules and turns pinched corpses into gibs; `DoomMoverSounds` plays the mover sounds.
 
 ## Files
 

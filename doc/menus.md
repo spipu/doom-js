@@ -3,7 +3,7 @@
 [← Documentation](./README.md)
 
 The menus take the player from the stored WAD files to a running level, then back.
-`MenuNavigator` is their single entry point: it opens the storage, switches between the screens and launches the game.
+`MenuNavigator` is the entry point of the menu screens: it opens the storage, switches between the screens and launches the game.
 Mouse, keyboard, gamepad and touch drive every menu the same way, through the generic layer of `website/js/webapp/menu/`.
 
 ## What the player sees
@@ -17,8 +17,8 @@ Mouse, keyboard, gamepad and touch drive every menu the same way, through the ge
 - A *Join a game* button pairs with a host and finds by itself which stored WAD it plays, saying when it is missing or held in another version.
 - **WAD menu & game flow**: over the WAD's own title picture, *Continue* (its latest save), *New game*, *Load game*, *Multiplayer*, *Options*, *About*, *Quit*, with *Report a bug* (the GitHub issues page) in the corner.
 - *New game* offers the episodes actually present in the WAD (the choice is skipped for a single one), then the five vanilla skills plus a pacifist skill 0 (the normal-skill world, but the monsters never attack), with the original per-skill rules.
-- **Pause menu**: `ESC` freezes the game, blurred and darkened under a menu headed by the WAD then the episode, level and level name: resume, restart the level (after a confirmation, solo and cooperative only, from the host), load, save, multiplayer (on the host), options, leave the level.
-- **Death menu**: a second after the player dies, over the level that keeps running: restart the level with the equipment you entered it with, start a new game, load a save, leave the level. The original's special endings (E1M8) still end the level instead.
+- **Pause menu**: `ESC` freezes the game, blurred and darkened under a menu headed by the WAD then the episode, level and level name: resume, restart the level (after a confirmation, solo and cooperative only, from the host), load and save (same limits), multiplayer (on the host), options, leave the level.
+- **Death menu**: in a single-player game, a second after the player dies, over the level that keeps running: restart the level with the equipment you entered it with, start a new game, load a save, leave the level. The original's special endings (E1M8) still end the level instead.
 
 ## How it works
 
@@ -26,7 +26,7 @@ Mouse, keyboard, gamepad and touch drive every menu the same way, through the ge
 - The navigator owns one instance of each screen (`WadListScreen`, `WadMenuScreen`, `EpisodeScreen`, `DifficultyScreen`, `MultiplayerScreen`, `FallbackScreen`) and shows one at a time (`_switchTo`).
 - Screens call the navigator back to move on: `openWadMenu`, `openEpisodes`, `openDifficulty`, `startNewGame`, `startFromSave`.
 - Every screen extends `AbstractMenuScreen` (doom title, WAD title picture, doom modals), itself built on the generic `AppMenuAbstractScreen`.
-- The screens never touch the storage directly: `WadRegistry` is the facade that lists, imports, updates and removes WADs, over `WadStorage`.
+- The screens never touch the WAD storage directly: `WadRegistry` is the facade that lists, imports, updates and removes WADs, over `WadStorage`.
 - Known editions come from the hash table of `doomWadEditions.js`; the episodes come from the WAD's level codes (`WadRegistry.episodesOf`).
 - `FallbackScreen` replaces the menus when the storage cannot be opened (blocked, full or unavailable).
 - In game, `DoomGame` opens `MenuPauseModal` and `MenuDeathModal` on a transparent display over the level. Both extend `AbstractGameMenuModal`, which hands the game's save context to the save-slot modal.

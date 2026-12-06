@@ -2,7 +2,7 @@
 
 [← Documentation](./README.md)
 
-Every decoration and pickup THING of a level (keys included) is read from the THINGS lump and drawn as a camera-facing sprite.
+The decoration and pickup THINGS of a level (keys included) are read from the THINGS lump, filtered by skill and game mode, and drawn as camera-facing sprites.
 What each thing type is comes from the game profile; the converter only resolves and places it.
 Pickups are engine instances with a proximity interaction that applies their effect to the player.
 
@@ -23,10 +23,10 @@ Pickups are engine instances with a proximity interaction that applies their eff
 - `DoomThingCatalog.getThingForType(type)` returns a descriptor: kind (decoration, pickup, spot), frames, solid, radius, ceiling, effect.
 - `WadSpriteBank` decodes the WAD sprites into engine textures, with their offsets.
 - `WadThingBuilder` reads THINGS, filters by skill and game mode, finds each thing's sector and prepares its sprite frames.
-- `WadWorldBuilder._registerThings` creates one shared `Billboard` per sprite, light and light group, and one `Instance` per thing.
+- `WadWorldBuilder._registerThings` creates one shared `Billboard` per sprite, light, light group and kind (pickup or not), and one `Instance` per thing.
 - Solid things get a box collision; `_resolveThingFloor` makes a thing ride the lift, rising floor or stair under it.
 - Pickups get a `proximity` trigger with a cylinder of `PICKUP_RADIUS` and a reach below the feet of `PICKUP_REACH_BELOW` (both in `WadConstants`).
-- `DoomSimulation` adds one `DoomPickupInteraction` per pickup; it calls `DoomItemRules.applyPickup` and removes the instance when something was taken.
+- `DoomSimulation` adds one `DoomPickupInteraction` per pickup; it calls `DoomItemRules.applyPickup` and removes the instance once taken, unless it stays on the ground.
 - `DoomItemRules` applies the effect to the player; the definitions come from `DoomItemCatalog` (weapons, ammo, items of the profile).
 - `DoomItemRespawnQueue` and `DoomPickupSpawner` bring taken items back on the floor where they stood.
 

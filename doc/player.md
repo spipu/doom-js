@@ -2,8 +2,8 @@
 
 [← Documentation](./README.md)
 
-The player is a vertical cylinder moved by the engine physics, with a Doom layer for equipment,
-damage and sounds. Both follow vanilla Doom, with optional jump, crouch and fall damage.
+The player is a vertical cylinder moved by the engine physics, with a Doom layer for equipment, damage and sounds.
+Both follow vanilla Doom closely (the walk is deliberately slower), with optional jump, crouch and fall damage.
 
 ## Main classes
 
@@ -20,17 +20,17 @@ damage and sounds. Both follow vanilla Doom, with optional jump, crouch and fall
 - Each frame `World.update` calls `beginFrame`, applies the command (move, look, jump, crouch),
   then `User.updateMove(collision)` resolves floors, ceilings and walls.
 - `Collision` sorts triangles into floors, ceilings and walls; solid things block as Doom
-  square boxes; moving floors carry the player and can crush him.
+  square boxes; moving floors carry the player and crushers pinch him.
 - Blocking lines and walls under the sky get a collision band that no jump can clear into the
   void or the rock behind them (`WadStaticMapBuilder`, `WadConstants.JUMP_GUARD_HEIGHT`).
 - Jump, crouch and fall damage are options (`DoomPlayer.applyMovementSettings`).
 - Crouch lowers the height smoothly and stands back up only when the ceiling leaves room.
-- Fall damage (`User._endFall`) grows with the fall height between two thresholds; a landing
-  also plays a grunt and can splash on liquids (`DoomUser._onLanded`).
+- Fall damage (`User._endFall`) grows with the fall height between two thresholds; a long enough
+  landing also plays a grunt (not when dead) and can splash on liquids (`DoomUser._onLanded`).
 
 ## Damage, equipment and death
 
-- `DoomUser.takeDamage` skips damage under invulnerability, applies the skill damage factor,
+- `DoomUser.takeDamage` skips damage under invulnerability, applies the skill damage factor above 1 point,
   keeps the player alive in an exit sector, then armor absorbs its class share (`User.takeDamage`).
 - Pain and death cries go out as turn events; on death the view rolls and the eye sinks.
 - Timed effects count down in `DoomUser.updateEffects`; `isEffectVisible` adds the vanilla end

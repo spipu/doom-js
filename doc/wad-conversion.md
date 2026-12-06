@@ -19,8 +19,8 @@ no generated file, no server. The converter is game-agnostic: game-specific data
 ## Build steps (`WadWorldBuilder.build`)
 
 - `WadConstants.applyGameExtensions` merges the profile's extra specials into the shared tables.
-- `WadPalette`, `WadTextureBank` and `WadAnimationBank` decode the palette, the textures and flats, and the animations.
-- `WadTerrainBank` reads which flats are liquid and what they splash.
+- `WadPalette` decodes the palette; `WadTerrainBank` then reads which flats are liquid and what they splash.
+- `WadTextureBank` decodes the textures and flats, then `WadAnimationBank` the animations.
 - `WadLevelParser` reads the map lumps; `WadLevelPatcher` applies the known map fixes; `WadBspTree` reads the BSP.
 - `WadSpecialTranslator` turns the game's specials into internal codes: later passes only see these.
 - `WadMapAnalyzer` finds doors, movers, triggers and sector effects.
@@ -34,7 +34,7 @@ no generated file, no server. The converter is game-agnostic: game-specific data
 - Engine rules (special meanings, speeds) are centralised in `WadConstants`, transcribed from the vanilla sources.
 - A WAD lump wins over built-in data when present (`ANIMATED`, `SWITCHES`, `TERRAIN`, `UMAPINFO`).
 - A two-sided middle texture is drawn only from the side whose sidedef carries it.
-- A missing upper or lower texture is filled with the flat of the sector opposite, like GZDoom.
+- A missing upper or lower texture is filled with the flat of the sector opposite, like GZDoom; a sky flat leaves the gap open.
 - Map fixes come from the UZDoom compatibility list, matched by a SHA-256 of the map lumps.
 
 ## Files

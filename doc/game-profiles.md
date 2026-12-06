@@ -14,7 +14,7 @@ logic and asks the profile for the game's data.
 
 ## Class hierarchy
 
-- `AbstractGameProfile`: the contract; a required method that is not implemented throws, optional ones return an empty default.
+- `AbstractGameProfile`: the contract; a required method that is not implemented throws, optional ones return a neutral default.
 - `DefaultGameProfile`: the concrete doom-format baseline (vanilla Doom catalogs and rules), also used for unknown WADs.
 - `DoomGameProfile`: id Doom and Doom II; adds episode and level names, finale texts and map fixes.
 - `TntGameProfile` and `PlutoniaGameProfile` extend `DoomGameProfile` with their own level names.

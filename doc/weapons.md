@@ -13,8 +13,8 @@ sources. The machinery in `website/js/doom/weapon/` only knows generic actions; 
 - `DoomPlayerWeapon` is a port of `p_pspr.c`: two psprites (weapon and muzzle flash) run their
   state machine at 35 tics a second, with raise, lower, refire and a retargetable pending weapon.
 - Each state may run an action (`_runAction`): `fireMelee`, `fireHitscan`, `fireProjectiles`,
-  `light1`/`light2`... Ammo is checked and used there; a dry weapon falls back in the order
-  given by the profile (`weaponFallbackOrder`).
+  `light1`/`light2`... The fire actions use the ammo; `_checkAmmo` runs before each attack and
+  sends a dry weapon down, falling back in the order given by the profile (`weaponFallbackOrder`).
 - `DoomHitscan` casts one ray per pellet from the eye with free aim (yaw and pitch, no autoaim).
   A body hit goes to the shared damage pipeline; a surface hit gets a decal, then a puff.
 - `DoomProjectileSystem` moves shots one tic at a time and raycasts each step: fans, ballistic
@@ -34,7 +34,7 @@ sources. The machinery in `website/js/doom/weapon/` only knows generic actions; 
   `Engine3d.setLightBoost` in `DoomPresentation`.
 - `DoomDecalSpawner` marks walls, floors and ceilings, never liquids or sky; `DoomDecals`
   places the persistent decals with a cap on their number. Puffs and blood are `DoomEffects`.
-- Switch with **F**/**G**, the mouse wheel, gamepad shoulders, the virtual pad, or a key per slot (`DoomSettings`).
+- Switch with **F**/**G**, the mouse wheel, gamepad shoulders, the virtual pad, or a key per slot, unbound by default (`DoomSettings`).
 
 ## Files
 

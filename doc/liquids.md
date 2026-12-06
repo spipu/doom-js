@@ -15,11 +15,11 @@ The tables are read when a level is built; the splashes are spawned while it run
 - Shots, shells and splashes then meet that line instead of the floor beneath, which shows darker through it.
 - In Heretic, players and everything else stand 10 units below the water line either way, as in the original.
 - In the Doom family the floor is untouched and the line sits above it, wherever the banks around leave room for one.
-- In the Doom family, a dry lift or rising floor beside the water keeps its original course and goes through the water line; a moving liquid floor carries its water line with it.
+- In the Doom family, a dry lift beside the water, or a "+change" floor rising out of its own water, keeps its original course and goes through the water line; a moving liquid floor carries its water line with it.
 - In a multiplayer game every device builds the level the way the host set it.
 - Generic splash: a liquid no game describes still answers, with our own greyscale masks colourised by the average colour of the flat (Doom nukage splashes green, blood red).
 - It is mirrored left or right at random and its flying piece is tilted at its own angle, so impacts do not all stamp the same picture.
-- The generic splash is silent and always on; no original game had it.
+- The generic splash is silent and has no setting; no original game had it.
 
 ## How it works
 
