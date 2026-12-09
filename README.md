@@ -111,7 +111,7 @@ bench/                        Non-regression bench run in Node (bench/run.js)
 ├── golden/                   The golden fingerprints, committed with the change that causes them
 ├── lib/                      The game loaded in Node: level builds, simulation and replica runs, fingerprints
 └── suite/                    The suites: build, simulation, codecs, network, replica, saves, progression, static, anomalies, performance
-doc/                          What the game does, one file per subject, and the screenshot shown in this README
+doc/                          What the game does, one file per subject, and the screenshots shown in this README
 website/                      The application, served as it is
 ├── assets/
 │   ├── spipu/                Our own graphics: the generic splash masks, colourised at level load
