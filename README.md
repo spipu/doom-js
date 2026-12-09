@@ -55,16 +55,16 @@ Keyboard defaults below are **physical key positions** (WASD = ZQSD on an AZERTY
 |---|---|---|
 | WASD | Left stick | Move / strafe (analog on the stick) |
 | Mouse (click canvas first) | Right stick | Look around |
-| Left Shift (hold) | Left stick press, L3 (hold) | Run at the original game's speed; the virtual pad has a run toggle beside the map button |
-| Space | Button 1 | Jump |
-| C | Button 0 | Crouch |
-| E | Button 3 | Interact (open door, trigger lift or switch) |
-| Left click / Q | Right trigger (button 7) | Fire the active weapon |
-| ESC | Button 9 | Pause menu over the frozen game (`ESC` not remappable) |
-| F / G | Buttons 4 / 5 | Previous / next weapon (wrapping) |
+| Left Shift (hold) | L3 (button 10, hold) | Run at the original game's speed; the virtual pad has a run toggle beside the map button |
+| Space | Circle (button 1) | Jump |
+| C | Cross (button 0) | Crouch |
+| E | Triangle (button 3) | Interact (open door, trigger lift or switch) |
+| Left click / Q | R2 (button 7) | Fire the active weapon |
+| ESC | Options (button 9) | Pause menu over the frozen game (`ESC` not remappable) |
+| F / G | L1 / R1 (buttons 4 / 5) | Previous / next weapon (wrapping) |
 | — (to bind: Weapon 1 to 7) | — | Weapon of that slot; pressed again, the next weapon of the same slot (shotgun ↔ super shotgun) |
 | H | — | Toggle the game HUD ↔ debug overlay (keyboard only) |
-| Tab | D-pad up | Show / hide the automap over the game |
+| Tab | D-pad up (button 12) | Show / hide the automap over the game |
 | IJKL | — | Look around — keyboard fallback when the mouse / Pointer Lock is unavailable |
 | O | — | Debug cheat (not remappable): grant the full kit |
 
