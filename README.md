@@ -4,7 +4,7 @@ Doom in the browser, in pure JavaScript — no framework, no build step, no serv
 
 **Play it: [doom.spipu.net](https://doom.spipu.net/)**
 
-![The main menu](doc/menu.jpg)
+![The main menu](doc/screenshot-menu.jpg)
 
 Built on the Spipu3D engine and the PWA core of [3d-engine](https://github.com/spipu/3d-engine), copied as they are.
 
@@ -17,13 +17,30 @@ Spipu-Doom (`index.html`) ships as a PWA and converts **any Doom-format WAD on t
 - **[Levels and story texts](doc/levels.md)** — the vanilla progression with its secret levels and UMAPINFO, the tally and the chapter texts.
 - **[Moving elements and sector effects](doc/moving-elements.md)** — doors, lifts, stairs, crushers, switches and teleporters; damaging floors, lights and scrolling walls.
 - **[Liquids](doc/liquids.md)** — the liquid floors each game declares, with their splashes and water surfaces.
+
+![Green splashes in the nukage of the Doom E1M1 courtyard, under the chaingun fire](doc/screenshot-liquids.jpg)
+
 - **[World things](doc/world-things.md)** — decorations, pickups and keys, lit and animated like the original.
 - **[Monsters](doc/monsters.md)** — both complete bestiaries with the vanilla AI, attacks, infighting and boss deaths.
+
+![A rocket of the Cyberdemon exploding on the Spider Mastermind, the two bosses fighting each other in Doom II MAP20](doc/screenshot-infighting.jpg)
+
 - **[Weapons](doc/weapons.md)** — the nine Doom and eight Heretic weapons, hitscans, projectiles and impact decals.
+
+![Three zombiemen coming down the steps of the first room of Doom E1M2, the shotgun in hand, with the HUD](doc/screenshot-combat.jpg)
+
 - **[Player](doc/player.md)** — the vanilla physics and equipment, with jump, crouch and fall damage as options.
 - **[HUD and automap](doc/hud-and-automap.md)** — a modern HUD adapting to the game, and the automap revealed as you explore.
+
+![The automap of Doom E1M1 drawn over the game, the blue locked door in the colour of its key](doc/screenshot-automap.jpg)
+
 - **[Sound and music](doc/sound.md)** — the WAD's own sounds, and its music synthesized on an emulated OPL3 chip.
 - **[Multiplayer](doc/multiplayer.md)** — screen sharing, cooperative and deathmatch for up to four players, paired by QR code over WebRTC, with no game server.
+
+![The lobby of the host before a deathmatch, four players each with the colour of their slot and their ping](doc/screenshot-lobby.jpg)
+
+![A deathmatch in Doom E1M1 seen by the host, the three other players in the colours of their slots, the match clock and the frags](doc/screenshot-deathmatch.jpg)
+
 - **[Menus](doc/menus.md)** — the WAD list, the menu of each WAD, the pause and death menus.
 - **[Saves](doc/saves.md)** — five slots per WAD, the whole game state restored exactly.
 - **[Options and settings](doc/options.md)** — display, game, multiplayer, sound and control settings, the renderer and the language.
