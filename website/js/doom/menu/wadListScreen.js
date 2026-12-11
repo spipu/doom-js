@@ -2,8 +2,9 @@
  * Screen 1: list of the stored WAD files with a delete cross on each, the
  * detail of the selected one on the right with its Play button (a first tap
  * on a row only selects it: a finger sees the detail before opening), adding
- * a WAD (by URL or a local file, through MenuAddWadModal) and joining a game
- * whatever WAD it is played on; the language and the help in the corner.
+ * a WAD (by URL, a local file or a free WAD, through MenuAddWadModal) and
+ * joining a game whatever WAD it is played on; the language and the help in
+ * the corner.
  */
 class WadListScreen extends AbstractMenuScreen {
     /**
@@ -72,8 +73,11 @@ class WadListScreen extends AbstractMenuScreen {
             this._showDetail(null);
             this._addListEmpty(this._listEl, appTranslator.get('menu.wad.empty'));
             AppMenuDom.addText(this._listEl, 'doom-menu-empty-hint', appTranslator.get('menu.wad.emptyHint'));
-            AppMenuDom.addText(this._listEl, 'doom-menu-empty-hint', appTranslator.get('menu.wad.emptyHintHelp'));
-            AppMenuDom.addText(this._listEl, 'doom-menu-empty-hint', appTranslator.get('menu.wad.emptyHintSteps', {
+            AppMenuDom.addText(this._listEl, 'doom-menu-empty-hint doom-menu-empty-hint-gap', appTranslator.get('menu.wad.emptyHintHelp'));
+            AppMenuDom.addHtmlText(this._listEl, 'doom-menu-empty-hint', appTranslator.get('menu.wad.emptyHintAdd', {
+                add: appTranslator.get('menu.wad.add')
+            }));
+            AppMenuDom.addHtmlText(this._listEl, 'doom-menu-empty-hint doom-menu-empty-hint-gap', appTranslator.get('menu.wad.emptyHintSteps', {
                 help: appTranslator.get('help.guide')
             }));
             return;
@@ -138,7 +142,12 @@ class WadListScreen extends AbstractMenuScreen {
     }
 
     _openAdd() {
-        new MenuAddWadModal(this._display).open((url) => this._onAddUrl(url), (file) => this._onAddFile(file), this._typedUrl);
+        new MenuAddWadModal(this._display).open(
+            (url) => this._onAddUrl(url),
+            (file) => this._onAddFile(file),
+            (url) => this._download(url),
+            this._typedUrl
+        );
     }
 
     // --- Handlers ---
@@ -146,13 +155,22 @@ class WadListScreen extends AbstractMenuScreen {
     // A failed download keeps the address for the next try.
     async _onAddUrl(url) {
         this._typedUrl = url;
+        if (await this._download(url)) {
+            this._typedUrl = '';
+        }
+    }
+
+    // A free WAD goes here directly: not a typed address, a failure leaves the address field as it was.
+    async _download(url) {
         this._showProgress(appTranslator.get('menu.wad.downloading'));
         try {
             await this._offerImport(await this._registry.addFromUrl(url));
-            this._typedUrl = '';
         } catch (error) {
             this._showError(error);
+            return false;
         }
+
+        return true;
     }
 
     async _onAddFile(file) {

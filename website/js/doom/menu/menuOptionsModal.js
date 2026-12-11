@@ -195,7 +195,7 @@ class MenuOptionsModal extends AppMenuSettingsModal {
     _buildHelp() {
         const add = appTranslator.get('menu.wad.add') + ' › ';
         this._addLines(['help.guide.wad', 'help.guide.freedoom'], {
-            addFile: add + appTranslator.get('menu.wad.byFile')
+            addFree: add + appTranslator.get('menu.wad.free')
         });
         this._addExternalLink(DoomExternalLinks.FREEDOOM);
         this._addLines(['help.guide.own', 'help.guide.install', 'help.guide.controls'], {

@@ -57,7 +57,7 @@ Worth doing on mobile, where the browser bars otherwise eat the screen. There is
 
 Nothing to download and nothing to configure — the game runs in the page.
 
-1. **Add a WAD.** No game data ships with Spipu-Doom. [Freedoom](https://freedoom.github.io/) is free and BSD licensed: download it, unzip it, then load `freedoom1.wad` or `freedoom2.wad` with *Add a WAD file › Local file*. *By URL* takes any Doom-format WAD reachable over HTTP with CORS enabled. Doom, Doom II and Heretic WADs work the same way, if you own them.
+1. **Add a WAD.** No game data ships with Spipu-Doom. *Add a WAD file › Free WADs* downloads [Freedoom](https://freedoom.github.io/) Phase 1 or Phase 2 (free and BSD licensed) or the shareware episode of Doom in one click. *By URL* takes any Doom-format WAD reachable over HTTP with CORS enabled, *Local file* a WAD of the device. Doom, Doom II and Heretic WADs work the same way, if you own them.
 2. **Select the WAD**, then *New game* → episode (skipped when the WAD has only one) → skill, and play.
 
 Once it is installed and a WAD is stored, it needs no network at all: the app files are Service-Worker cached and the WAD lives in IndexedDB.

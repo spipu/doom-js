@@ -1,7 +1,8 @@
 /**
- * "Add a WAD file" modal of the WAD list: two tiles, by URL (the modal turns
- * into an address field of the browser, where an address can be pasted) or a
- * local file (the system's file picker). The WAD list takes over once the
+ * "Add a WAD file" modal of the WAD list: three tiles, by URL (the modal turns
+ * into an address field of the browser, where an address can be pasted), a
+ * local file (the system's file picker) or a free WAD (the modal turns into
+ * the WADs of DoomExternalLinks.FREE_WADS). The WAD list takes over once the
  * modal closed itself.
  */
 class MenuAddWadModal extends MenuModal {
@@ -13,6 +14,7 @@ class MenuAddWadModal extends MenuModal {
 
         this._onUrl     = null;
         this._onFile    = null;
+        this._onFree    = null;
         this._fileInput = null;
         this._url       = '';
     }
@@ -20,11 +22,13 @@ class MenuAddWadModal extends MenuModal {
     /**
      * @param {function(string): void} onUrl  - the address typed, normalized
      * @param {function(File): void}   onFile - the file picked
+     * @param {function(string): void} onFree - the address of the free WAD picked
      * @param {string}                 url    - the address of a download that failed, typed again in the field
      */
-    open(onUrl, onFile, url = '') {
+    open(onUrl, onFile, onFree, url = '') {
         this._onUrl  = onUrl;
         this._onFile = onFile;
+        this._onFree = onFree;
         this._url    = url;
 
         return this._showChoices();
@@ -33,7 +37,8 @@ class MenuAddWadModal extends MenuModal {
     _showChoices() {
         this.choose(appTranslator.get('menu.wad.add'), [
             {icon: 'link', label: appTranslator.get('menu.wad.byUrl'), hint: appTranslator.get('menu.wad.byUrlHint'), action: () => this._askUrl()},
-            {icon: 'file', label: appTranslator.get('menu.wad.byFile'), hint: appTranslator.get('menu.wad.byFileHint'), action: () => this._fileInput.click()}
+            {icon: 'file', label: appTranslator.get('menu.wad.byFile'), hint: appTranslator.get('menu.wad.byFileHint'), action: () => this._fileInput.click()},
+            {icon: 'download', label: appTranslator.get('menu.wad.free'), hint: appTranslator.get('menu.wad.freeHint'), action: () => this._showFree()}
         ]);
         // In the modal, not detached: some browsers only open the picker of an input of the page.
         this._fileInput        = AppMenuDom.addElement(this._overlay, 'input', 'app-menu-file-input');
@@ -48,6 +53,34 @@ class MenuAddWadModal extends MenuModal {
         });
 
         return this;
+    }
+
+    // The tiles of choose(), with a Back that returns to the three ways instead of closing the modal.
+    _showFree() {
+        const {modal} = this._createShell(appTranslator.get('menu.wad.freeTitle'), 'app-menu-modal app-menu-modal-choice', 'app-menu-modal-message app-menu-modal-title');
+        const row     = AppMenuDom.addElement(modal, 'div', 'app-menu-tiles');
+        const tiles   = MenuAddWadModal._freeWads().map((entry) => {
+            const tile = AppMenuDom.addIconButton(row, 'app-menu-button app-menu-button-secondary app-menu-tile', 'download', '', () => {
+                this.close();
+                this._onFree(entry.url);
+            });
+            AppMenuDom.addText(tile, 'app-menu-tile-label', entry.title);
+            AppMenuDom.addText(tile, 'app-menu-tile-hint', entry.description);
+            AppMenuDom.addText(tile, 'app-menu-tile-hint doom-menu-tile-size', entry.size);
+
+            return tile;
+        });
+        const actions = AppMenuDom.addElement(modal, 'div', 'app-menu-modal-actions');
+        const back    = AppMenuDom.addButton(actions, 'app-menu-button app-menu-button-secondary', appTranslator.get('menu.back'), () => this._showChoices());
+
+        this._nav = new AppMenuListNavigation(() => back.click(), () => !this._isTopOverlay())
+            .setEscapeAsBack(true)
+            .setGrid([...tiles.map((tile, index) => ({row: 0, column: index, span: 1})), {row: 1, column: 0, span: tiles.length}]);
+        for (const button of [...tiles, back]) {
+            this._nav.addButtonItem(button);
+        }
+        this._nav.attach().selectIndex(0);
+        this._dismissOnOverlayClick(() => this.close());
     }
 
     _askUrl() {
@@ -82,5 +115,14 @@ class MenuAddWadModal extends MenuModal {
         });
         this._attachButtonsNav([back, add], back, 1);
         input.focus();
+    }
+
+    static _freeWads() {
+        return DoomExternalLinks.FREE_WADS.map((wad) => ({
+            url:         DoomExternalLinks.FREE_WADS_BASE_URL + wad.file,
+            title:       (DoomWadEditions.describe(wad.sha1)?.name ?? wad.file),
+            description: appTranslator.get(wad.descriptionCode),
+            size:        AppMenuDom.formatSize(wad.size)
+        }));
     }
 }

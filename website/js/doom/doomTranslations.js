@@ -52,11 +52,35 @@ class DoomTranslations {
                 it: 'Non ne hai uno?',
                 es: '¿No tienes ninguno?'
             },
+            'menu.wad.emptyHintAdd': {
+                fr: 'Cliquez sur « <b>{add}</b> » : Freedoom et le shareware de Doom s\'y téléchargent en deux clics.',
+                en: 'Click "<b>{add}</b>": Freedoom and the Doom shareware download from there in two clicks.',
+                it: 'Clicca su «<b>{add}</b>»: Freedoom e lo shareware di Doom si scaricano da lì in due clic.',
+                es: 'Haz clic en «<b>{add}</b>»: Freedoom y el shareware de Doom se descargan desde allí en dos clics.'
+            },
             'menu.wad.emptyHintSteps': {
-                fr: 'Cliquez sur « {help} » : tout y est expliqué pas à pas.',
-                en: 'Click "{help}": it is all explained step by step.',
-                it: 'Clicca su «{help}»: è tutto spiegato passo a passo.',
-                es: 'Haz clic en «{help}»: allí está todo explicado paso a paso.'
+                fr: 'Besoin d\'explications ? Cliquez sur « <b>{help}</b> ».',
+                en: 'Need explanations? Click "<b>{help}</b>".',
+                it: 'Hai bisogno di spiegazioni? Clicca su «<b>{help}</b>».',
+                es: '¿Necesitas explicaciones? Haz clic en «<b>{help}</b>».'
+            },
+            'menu.wad.freeDescription.freedoom1': {
+                fr: 'Libre et gratuit, 4 épisodes de 9 niveaux',
+                en: 'Free and open source, 4 episodes of 9 levels',
+                it: 'Libero e gratuito, 4 episodi da 9 livelli',
+                es: 'Libre y gratuito, 4 episodios de 9 niveles'
+            },
+            'menu.wad.freeDescription.freedoom2': {
+                fr: 'Libre et gratuit, 32 niveaux à la suite',
+                en: 'Free and open source, 32 levels in a row',
+                it: 'Libero e gratuito, 32 livelli di fila',
+                es: 'Libre y gratuito, 32 niveles seguidos'
+            },
+            'menu.wad.freeDescription.doom1Shareware': {
+                fr: 'Shareware d\'origine de Doom, premier épisode (9 niveaux)',
+                en: 'Original Doom shareware, first episode (9 levels)',
+                it: 'Shareware originale di Doom, primo episodio (9 livelli)',
+                es: 'Shareware original de Doom, primer episodio (9 niveles)'
             },
             'menu.wad.urlPlaceholder': {
                 fr: 'https://exemple.com/fichier.wad',
@@ -105,6 +129,24 @@ class DoomTranslations {
                 en: 'Pick a .wad file on this device',
                 it: 'Scegli un file .wad di questo dispositivo',
                 es: 'Elegir un archivo .wad de este dispositivo'
+            },
+            'menu.wad.free': {
+                fr: 'WAD gratuits',
+                en: 'Free WADs',
+                it: 'WAD gratuiti',
+                es: 'WAD gratuitos'
+            },
+            'menu.wad.freeHint': {
+                fr: 'Télécharger Freedoom ou le shareware de Doom',
+                en: 'Download Freedoom or the Doom shareware',
+                it: 'Scarica Freedoom o lo shareware di Doom',
+                es: 'Descargar Freedoom o el shareware de Doom'
+            },
+            'menu.wad.freeTitle': {
+                fr: 'Ajouter un WAD gratuit',
+                en: 'Add a free WAD',
+                it: 'Aggiungi un WAD gratuito',
+                es: 'Añadir un WAD gratuito'
             },
             'menu.wad.play': {
                 fr: 'Jouer',
@@ -463,10 +505,10 @@ class DoomTranslations {
                 es: 'Para jugar hace falta un archivo de juego, llamado WAD: es el que contiene los niveles, los monstruos, las imágenes y los sonidos. Spipu-Doom no incluye ninguno — tú traes uno, y él lo hace funcionar.'
             },
             'help.guide.freedoom': {
-                fr: 'Le plus simple est Freedoom : un jeu complet, gratuit et légal, dans le style de Doom. Téléchargez-le sur le site ci-dessous, ouvrez le fichier ZIP obtenu, et vous y trouverez « freedoom1.wad ». Revenez ici, cliquez sur « {addFile} » et choisissez ce fichier.',
-                en: 'The simplest one is Freedoom: a complete game, free and legal, in the style of Doom. Download it from the site below, open the ZIP file you get, and you will find "freedoom1.wad" inside. Come back here, click "{addFile}" and pick that file.',
-                it: 'Il più semplice è Freedoom: un gioco completo, gratuito e legale, nello stile di Doom. Scaricalo dal sito qui sotto, apri il file ZIP ottenuto e all\'interno troverai «freedoom1.wad». Torna qui, clicca su «{addFile}» e scegli quel file.',
-                es: 'Lo más sencillo es Freedoom: un juego completo, gratuito y legal, al estilo de Doom. Descárgalo desde el sitio de abajo, abre el archivo ZIP obtenido y dentro encontrarás «freedoom1.wad». Vuelve aquí, haz clic en «{addFile}» y elige ese archivo.'
+                fr: 'Le plus simple : cliquez sur « {addFree} » et choisissez Freedoom, un jeu complet, gratuit et légal dans le style de Doom, ou le shareware de Doom, son premier épisode. Le fichier se télécharge et s\'ajoute tout seul.',
+                en: 'The simplest way: click "{addFree}" and pick Freedoom, a complete game, free and legal, in the style of Doom, or the Doom shareware, its first episode. The file downloads and adds itself.',
+                it: 'Il modo più semplice: clicca su «{addFree}» e scegli Freedoom, un gioco completo, gratuito e legale nello stile di Doom, oppure lo shareware di Doom, il suo primo episodio. Il file si scarica e si aggiunge da solo.',
+                es: 'Lo más sencillo: haz clic en «{addFree}» y elige Freedoom, un juego completo, gratuito y legal al estilo de Doom, o el shareware de Doom, su primer episodio. El archivo se descarga y se añade solo.'
             },
             'help.guide.own': {
                 fr: 'Si vous possédez déjà Doom, Doom II ou Heretic, leur fichier WAD fonctionne exactement pareil. « {addUrl} » sert à aller chercher un fichier directement sur une adresse internet, quand le site qui l\'héberge le permet.',
