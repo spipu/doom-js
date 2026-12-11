@@ -263,6 +263,15 @@
     margin-top: 1em;
 }
 
+/* Wider than a plain choice: each description of a free WAD keeps its two lines unbroken. */
+.app-menu-modal-choice.doom-menu-modal-free-wads {
+    width: 85%;
+}
+
+.doom-menu-tile-lines {
+    white-space: pre-line;
+}
+
 /* At the bottom of the tile: the sizes of the free WADs line up whatever the length of their description. */
 .app-menu-tile-hint.doom-menu-tile-size {
     margin-top: auto;

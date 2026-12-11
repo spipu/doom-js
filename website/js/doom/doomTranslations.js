@@ -65,22 +65,22 @@ class DoomTranslations {
                 es: '¿Necesitas explicaciones? Haz clic en «<b>{help}</b>».'
             },
             'menu.wad.freeDescription.freedoom1': {
-                fr: 'Libre et gratuit, 4 épisodes de 9 niveaux',
-                en: 'Free and open source, 4 episodes of 9 levels',
-                it: 'Libero e gratuito, 4 episodi da 9 livelli',
-                es: 'Libre y gratuito, 4 episodios de 9 niveles'
+                fr: 'Libre et gratuit\n4 épisodes de 9 niveaux',
+                en: 'Free and open source\n4 episodes of 9 levels',
+                it: 'Libero e gratuito\n4 episodi da 9 livelli',
+                es: 'Libre y gratuito\n4 episodios de 9 niveles'
             },
             'menu.wad.freeDescription.freedoom2': {
-                fr: 'Libre et gratuit, 32 niveaux à la suite',
-                en: 'Free and open source, 32 levels in a row',
-                it: 'Libero e gratuito, 32 livelli di fila',
-                es: 'Libre y gratuito, 32 niveles seguidos'
+                fr: 'Libre et gratuit\n32 niveaux à la suite',
+                en: 'Free and open source\n32 levels in a row',
+                it: 'Libero e gratuito\n32 livelli di fila',
+                es: 'Libre y gratuito\n32 niveles seguidos'
             },
             'menu.wad.freeDescription.doom1Shareware': {
-                fr: 'Shareware d\'origine de Doom, premier épisode (9 niveaux)',
-                en: 'Original Doom shareware, first episode (9 levels)',
-                it: 'Shareware originale di Doom, primo episodio (9 livelli)',
-                es: 'Shareware original de Doom, primer episodio (9 niveles)'
+                fr: 'Shareware d\'origine de Doom\nPremier épisode (9 niveaux)',
+                en: 'Original Doom shareware\nFirst episode (9 levels)',
+                it: 'Shareware originale di Doom\nPrimo episodio (9 livelli)',
+                es: 'Shareware original de Doom\nPrimer episodio (9 niveles)'
             },
             'menu.wad.urlPlaceholder': {
                 fr: 'https://exemple.com/fichier.wad',

@@ -57,7 +57,7 @@ class MenuAddWadModal extends MenuModal {
 
     // The tiles of choose(), with a Back that returns to the three ways instead of closing the modal.
     _showFree() {
-        const {modal} = this._createShell(appTranslator.get('menu.wad.freeTitle'), 'app-menu-modal app-menu-modal-choice', 'app-menu-modal-message app-menu-modal-title');
+        const {modal} = this._createShell(appTranslator.get('menu.wad.freeTitle'), 'app-menu-modal app-menu-modal-choice doom-menu-modal-free-wads', 'app-menu-modal-message app-menu-modal-title');
         const row     = AppMenuDom.addElement(modal, 'div', 'app-menu-tiles');
         const tiles   = MenuAddWadModal._freeWads().map((entry) => {
             const tile = AppMenuDom.addIconButton(row, 'app-menu-button app-menu-button-secondary app-menu-tile', 'download', '', () => {
@@ -65,7 +65,7 @@ class MenuAddWadModal extends MenuModal {
                 this._onFree(entry.url);
             });
             AppMenuDom.addText(tile, 'app-menu-tile-label', entry.title);
-            AppMenuDom.addText(tile, 'app-menu-tile-hint', entry.description);
+            AppMenuDom.addText(tile, 'app-menu-tile-hint doom-menu-tile-lines', entry.description);
             AppMenuDom.addText(tile, 'app-menu-tile-hint doom-menu-tile-size', entry.size);
 
             return tile;
