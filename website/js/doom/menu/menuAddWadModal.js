@@ -38,10 +38,17 @@ class MenuAddWadModal extends MenuModal {
     }
 
     _showChoices() {
+        const allStored = this._freeWads().every((entry) => entry.stored);
         this.choose(appTranslator.get('menu.wad.add'), [
             {icon: 'link', label: appTranslator.get('menu.wad.byUrl'), hint: appTranslator.get('menu.wad.byUrlHint'), action: () => this._askUrl()},
             {icon: 'file', label: appTranslator.get('menu.wad.byFile'), hint: appTranslator.get('menu.wad.byFileHint'), action: () => this._fileInput.click()},
-            {icon: 'download', label: appTranslator.get('menu.wad.free'), hint: appTranslator.get('menu.wad.freeHint'), action: () => this._showFree()}
+            {
+                icon:     'download',
+                label:    appTranslator.get('menu.wad.free'),
+                hint:     appTranslator.get((allStored) ? 'menu.wad.freeAllStored' : 'menu.wad.freeHint'),
+                disabled: allStored,
+                action:   () => this._showFree()
+            }
         ]);
         // In the modal, not detached: some browsers only open the picker of an input of the page.
         this._fileInput        = AppMenuDom.addElement(this._overlay, 'input', 'app-menu-file-input');
@@ -58,36 +65,20 @@ class MenuAddWadModal extends MenuModal {
         return this;
     }
 
-    // The tiles of choose(), with a Back that returns to the three ways instead of closing the modal.
+    // A stored WAD would only be refused as a duplicate, after its download: its tile is out of reach.
     _showFree() {
-        const {modal} = this._createShell(appTranslator.get('menu.wad.freeTitle'), 'app-menu-modal app-menu-modal-choice doom-menu-modal-free-wads', 'app-menu-modal-message app-menu-modal-title');
-        const row     = AppMenuDom.addElement(modal, 'div', 'app-menu-tiles');
-        const tiles   = [];
-        for (const entry of this._freeWads()) {
-            const tile = AppMenuDom.addIconButton(row, 'app-menu-button app-menu-button-secondary app-menu-tile', 'download', '', () => {
+        const choices = this._freeWads().map((entry) => ({
+            icon:     'download',
+            label:    entry.title,
+            hint:     entry.description,
+            note:     ((entry.stored) ? appTranslator.get('menu.wad.freeStored') : entry.size),
+            disabled: entry.stored,
+            action:   () => {
                 this.close();
                 this._onFree(entry.url);
-            });
-            AppMenuDom.addText(tile, 'app-menu-tile-label', entry.title);
-            AppMenuDom.addText(tile, 'app-menu-tile-hint doom-menu-tile-lines', entry.description);
-            AppMenuDom.addText(tile, 'app-menu-tile-hint doom-menu-tile-size', ((entry.stored) ? appTranslator.get('menu.wad.freeStored') : entry.size));
-            // A stored WAD would only be refused as a duplicate, after its download: out of reach of every input.
-            tile.disabled = entry.stored;
-            if (!entry.stored) {
-                tiles.push(tile);
             }
-        }
-        const actions = AppMenuDom.addElement(modal, 'div', 'app-menu-modal-actions');
-        const back    = AppMenuDom.addButton(actions, 'app-menu-button app-menu-button-secondary', appTranslator.get('menu.back'), () => this._showChoices());
-
-        this._nav = new AppMenuListNavigation(() => back.click(), () => !this._isTopOverlay())
-            .setEscapeAsBack(true)
-            .setGrid([...tiles.map((tile, index) => ({row: 0, column: index, span: 1})), {row: 1, column: 0, span: Math.max(1, tiles.length)}]);
-        for (const button of [...tiles, back]) {
-            this._nav.addButtonItem(button);
-        }
-        this._nav.attach().selectIndex(0);
-        this._dismissOnOverlayClick(() => this.close());
+        }));
+        this.choose(appTranslator.get('menu.wad.freeTitle'), choices, {back: () => this._showChoices(), modalClass: 'doom-menu-modal-free-wads'});
     }
 
     _askUrl() {
@@ -99,7 +90,7 @@ class MenuAddWadModal extends MenuModal {
         input.value        = this._url;
         const errorEl = AppMenuDom.addText(modal, 'app-menu-modal-message app-menu-modal-error', '');
         const actions = AppMenuDom.addElement(modal, 'div', 'app-menu-modal-actions');
-        const back    = AppMenuDom.addButton(actions, 'app-menu-button app-menu-button-secondary', appTranslator.get('menu.back'), () => this._showChoices());
+        const back    = AppMenuDom.markBack(AppMenuDom.addButton(actions, 'app-menu-button app-menu-button-secondary', appTranslator.get('menu.back'), () => this._showChoices()));
         const add     = AppMenuDom.addButton(actions, 'app-menu-button', appTranslator.get('menu.wad.addButton'), () => {
             const url = WadRegistry.normalizeUrl(input.value);
             if (url === '') {

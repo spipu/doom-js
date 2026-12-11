@@ -467,6 +467,14 @@
     --app-menu-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg>');
 }
 
+.app-menu-icon-back {
+    --app-menu-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M11 5l-7 7 7 7"/></svg>');
+}
+
+.app-menu-icon-download {
+    --app-menu-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20.5h16"/></svg>');
+}
+
 /* --- Modal --- */
 .app-menu-overlay {
     position: absolute;
@@ -652,6 +660,12 @@
 .app-menu-tile-hint {
     font-size: 0.9em;
     letter-spacing: 0;
+    white-space: pre-line;
+}
+
+/* At the bottom of the tile: the notes of a row of tiles line up whatever the length of the lines above. */
+.app-menu-tile-note {
+    margin-top: auto;
 }
 
 /* A text field of the browser, for what is pasted or typed with the device's own keyboard (an address). */

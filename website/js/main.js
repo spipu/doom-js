@@ -13,6 +13,7 @@ function loadApp()
     doomLevelPatches.load();
 
     AppMenuSound.setPlayer((event) => doomSound.playUi('menu/' + event));
+    AppMenuDom.setBackIcon('back');
 
     loader.world().setUserClass(DoomUser);
 

@@ -49,7 +49,8 @@ class AppMenuLobbyModal extends AppMenuAbstractListModal {
     _open(session, actions, buttonLabel, confirmation) {
         this._session = session;
         this._actions = actions;
-        const {titleEl, bodyEl} = this._openShell('', buttonLabel, confirmation);
+        const {titleEl, bodyEl, button} = this._openShell('', buttonLabel, confirmation);
+        AppMenuDom.markBack(button, this._isMain);
         this._titleEl  = titleEl;
         this._listEl   = AppMenuDom.addElement(bodyEl, 'div', 'app-menu-list');
         this._statusEl = AppMenuDom.addElement(bodyEl, 'div', 'app-menu-status');

@@ -172,9 +172,11 @@ class AppMenuSettingsModal extends AppMenuAbstractListModal {
         this._clearPageTimer();
         const current  = this._pageStack[this._pageStack.length - 1];
         const rootCode = ((this._standalone) ? 'menu.close' : 'menu.back');
+        const label    = ((this._pageStack.length > 1) ? 'menu.back' : rootCode);
         this._titleEl.textContent        = this._breadcrumb().map((code) => appTranslator.get(code)).join(' > ');
-        this._actionButton.textContent   = appTranslator.get(((this._pageStack.length > 1) ? 'menu.back' : rootCode));
+        this._actionButton.textContent   = appTranslator.get(label);
         this._actionButton.style.display = ((current.noBack === true) ? 'none' : '');
+        AppMenuDom.markBack(this._actionButton, (label === 'menu.back'));
         this._renderTabBar();
         this._bodyEl.innerHTML           = '';
         this._nav.clear();

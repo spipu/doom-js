@@ -9,6 +9,27 @@ class AppMenuDom {
     static PRESS_FEEDBACK_MS = 250;
     static HTML_TAG_PATTERN  = /<(\/?)(b|i|u)>/gi;
     static _pressing         = false;
+    static _backIcon         = null;
+
+    /**
+     * Icon of every Back button of the menus (an icon of appMenu.css, such as 'back'), none by default.
+     *
+     * @param {string|null} icon
+     */
+    static setBackIcon(icon) {
+        AppMenuDom._backIcon = icon;
+    }
+
+    // A button whose label changes (Back on a sub-page, Close at the root) is marked again with each label.
+    static markBack(button, isBack = true) {
+        if (AppMenuDom._backIcon === null) {
+            return button;
+        }
+        button.classList.toggle('app-menu-icon', isBack);
+        button.classList.toggle('app-menu-icon-' + AppMenuDom._backIcon, isBack);
+
+        return button;
+    }
 
     static isPressing() {
         return AppMenuDom._pressing;

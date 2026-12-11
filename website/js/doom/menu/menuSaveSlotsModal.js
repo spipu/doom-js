@@ -79,7 +79,9 @@ class MenuSaveSlotsModal extends AppMenuAbstractListModal {
 
         const titleCode = ((this._mode === MenuSaveSlotsModal.MODE_SAVE) ? 'menu.save.titleSave' : 'menu.save.titleLoad');
         const title = WadRegistry.displayTitle(this._wadMeta) + ' — ' + appTranslator.get(titleCode);
-        this._bodyEl = this._openShell(title, appTranslator.get('menu.back')).bodyEl;
+        const {bodyEl, button} = this._openShell(title, appTranslator.get('menu.back'));
+        AppMenuDom.markBack(button);
+        this._bodyEl = bodyEl;
         this._renderList();
 
         return this;

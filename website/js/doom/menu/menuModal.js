@@ -37,10 +37,10 @@ class MenuModal extends AppMenuModal {
         const list    = AppMenuDom.addElement(modal, 'div', 'doom-menu-modal-choices');
         const buttons = choices.map((choice) => AppMenuDom.addButton(list, 'app-menu-button app-menu-button-block', choice.label, choice.action));
         const actions = AppMenuDom.addElement(modal, 'div', 'app-menu-modal-actions');
-        const back    = AppMenuDom.addButton(actions, 'app-menu-button app-menu-button-secondary', appTranslator.get('menu.back'), () => {
+        const back    = AppMenuDom.markBack(AppMenuDom.addButton(actions, 'app-menu-button app-menu-button-secondary', appTranslator.get('menu.back'), () => {
             this.close();
             handlers.back();
-        });
+        }));
 
         this._nav = new AppMenuListNavigation(() => back.click(), () => !this._isTopOverlay()).setEscapeAsBack(true);
         for (const button of [...buttons, back]) {

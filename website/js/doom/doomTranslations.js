@@ -142,6 +142,12 @@ class DoomTranslations {
                 it: 'Scarica Freedoom o lo shareware di Doom',
                 es: 'Descargar Freedoom o el shareware de Doom'
             },
+            'menu.wad.freeAllStored': {
+                fr: 'Ils sont déjà tous dans la liste',
+                en: 'They are all in the list already',
+                it: 'Sono già tutti nella lista',
+                es: 'Ya están todos en la lista'
+            },
             'menu.wad.freeStored': {
                 fr: 'Déjà dans la liste',
                 en: 'Already in the list',

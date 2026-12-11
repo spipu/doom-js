@@ -201,6 +201,7 @@ class AppMenuAbstractScreen {
         const button  = this._addButton((label ?? appTranslator.get('menu.back')), () => {
             this._onBack();
         }, actions);
+        AppMenuDom.markBack(button);
         this._nav.setBottomButton(button);
 
         return button;

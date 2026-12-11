@@ -33,9 +33,9 @@ class AppMenuModal {
 
         const actions = AppMenuDom.addElement(modal, 'div', 'app-menu-modal-actions');
 
-        const cancelButton = AppMenuDom.addButton(actions, 'app-menu-button app-menu-button-secondary', cancelLabel, () => {
+        const cancelButton = AppMenuDom.markBack(AppMenuDom.addButton(actions, 'app-menu-button app-menu-button-secondary', cancelLabel, () => {
             this.close();
-        });
+        }));
 
         // A destroying action is marked on its button: its look is the project's.
         const confirmButton = AppMenuDom.addButton(actions, 'app-menu-button' + (destructive ? ' app-menu-button-destructive' : ''), confirmLabel, () => {
@@ -52,28 +52,39 @@ class AppMenuModal {
     }
 
     /**
-     * Choice between a few tiles (an icon of appMenu.css, a label, a line of explanation) above a Back button. The
-     * modal stays open on a choice: its action closes it or replaces its content.
+     * Choice between a few tiles (an icon of appMenu.css, a label, a line of explanation, an optional note at the
+     * bottom) above a Back button. A disabled tile is shown greyed, out of reach of every input. The modal stays open
+     * on a choice: its action closes it or replaces its content.
      *
-     * @param {string}                                                         title
-     * @param {{icon: string, label: string, hint: string, action: function}[]} choices
+     * @param {string} title
+     * @param {{icon: string, label: string, hint: string, note: (string|undefined), disabled: (boolean|undefined), action: function}[]} choices
+     * @param {{back: (function|undefined), modalClass: (string|undefined)}} options - back: Back's action (closes
+     *     the modal by default); modalClass: a class added to the modal (a width of the project)
      */
-    choose(title, choices) {
-        const {modal} = this._createShell(title, 'app-menu-modal app-menu-modal-choice', 'app-menu-modal-message app-menu-modal-title');
-        const row     = AppMenuDom.addElement(modal, 'div', 'app-menu-tiles');
-        const tiles   = choices.map((choice) => {
+    choose(title, choices, options = {}) {
+        const modalClass = ('app-menu-modal app-menu-modal-choice ' + (options.modalClass ?? '')).trim();
+        const {modal}    = this._createShell(title, modalClass, 'app-menu-modal-message app-menu-modal-title');
+        const row        = AppMenuDom.addElement(modal, 'div', 'app-menu-tiles');
+        const tiles      = [];
+        for (const choice of choices) {
             const tile = AppMenuDom.addIconButton(row, 'app-menu-button app-menu-button-secondary app-menu-tile', choice.icon, '', choice.action);
             AppMenuDom.addText(tile, 'app-menu-tile-label', choice.label);
             AppMenuDom.addText(tile, 'app-menu-tile-hint', choice.hint);
-
-            return tile;
-        });
-        const actions = AppMenuDom.addElement(modal, 'div', 'app-menu-modal-actions');
-        const back    = AppMenuDom.addButton(actions, 'app-menu-button app-menu-button-secondary', appTranslator.get('menu.back'), () => this.close());
+            if ((choice.note ?? null) !== null) {
+                AppMenuDom.addText(tile, 'app-menu-tile-hint app-menu-tile-note', choice.note);
+            }
+            tile.disabled = (choice.disabled === true);
+            if (!tile.disabled) {
+                tiles.push(tile);
+            }
+        }
+        const backAction = (options.back ?? (() => this.close()));
+        const actions    = AppMenuDom.addElement(modal, 'div', 'app-menu-modal-actions');
+        const back       = AppMenuDom.markBack(AppMenuDom.addButton(actions, 'app-menu-button app-menu-button-secondary', appTranslator.get('menu.back'), backAction));
 
         this._nav = new AppMenuListNavigation(() => back.click(), () => !this._isTopOverlay())
             .setEscapeAsBack(true)
-            .setGrid([...tiles.map((tile, index) => ({row: 0, column: index, span: 1})), {row: 1, column: 0, span: tiles.length}]);
+            .setGrid([...tiles.map((tile, index) => ({row: 0, column: index, span: 1})), {row: 1, column: 0, span: Math.max(1, tiles.length)}]);
         for (const button of [...tiles, back]) {
             this._nav.addButtonItem(button);
         }
@@ -118,7 +129,7 @@ class AppMenuModal {
             }
         };
 
-        const button = AppMenuDom.addButton(actions, 'app-menu-button', appTranslator.get('menu.back'), dismiss);
+        const button = AppMenuDom.markBack(AppMenuDom.addButton(actions, 'app-menu-button', appTranslator.get('menu.back'), dismiss));
         this._attachButtonsNav([button], button, 0);
         this._dismissOnOverlayClick(dismiss);
 
