@@ -12,24 +12,27 @@ class MenuAddWadModal extends MenuModal {
     constructor(display) {
         super(display);
 
-        this._onUrl     = null;
-        this._onFile    = null;
-        this._onFree    = null;
-        this._fileInput = null;
-        this._url       = '';
+        this._onUrl      = null;
+        this._onFile     = null;
+        this._onFree     = null;
+        this._fileInput  = null;
+        this._url        = '';
+        this._storedWads = [];
     }
 
     /**
      * @param {function(string): void} onUrl  - the address typed, normalized
      * @param {function(File): void}   onFile - the file picked
      * @param {function(string): void} onFree - the address of the free WAD picked
-     * @param {string}                 url    - the address of a download that failed, typed again in the field
+     * @param {string}                 url        - the address of a download that failed, typed again in the field
+     * @param {object[]}               storedWads - the metadata of the stored WADs: a free WAD among them is greyed
      */
-    open(onUrl, onFile, onFree, url = '') {
-        this._onUrl  = onUrl;
-        this._onFile = onFile;
-        this._onFree = onFree;
-        this._url    = url;
+    open(onUrl, onFile, onFree, url = '', storedWads = []) {
+        this._onUrl      = onUrl;
+        this._onFile     = onFile;
+        this._onFree     = onFree;
+        this._url        = url;
+        this._storedWads = storedWads;
 
         return this._showChoices();
     }
@@ -59,23 +62,27 @@ class MenuAddWadModal extends MenuModal {
     _showFree() {
         const {modal} = this._createShell(appTranslator.get('menu.wad.freeTitle'), 'app-menu-modal app-menu-modal-choice doom-menu-modal-free-wads', 'app-menu-modal-message app-menu-modal-title');
         const row     = AppMenuDom.addElement(modal, 'div', 'app-menu-tiles');
-        const tiles   = MenuAddWadModal._freeWads().map((entry) => {
+        const tiles   = [];
+        for (const entry of this._freeWads()) {
             const tile = AppMenuDom.addIconButton(row, 'app-menu-button app-menu-button-secondary app-menu-tile', 'download', '', () => {
                 this.close();
                 this._onFree(entry.url);
             });
             AppMenuDom.addText(tile, 'app-menu-tile-label', entry.title);
             AppMenuDom.addText(tile, 'app-menu-tile-hint doom-menu-tile-lines', entry.description);
-            AppMenuDom.addText(tile, 'app-menu-tile-hint doom-menu-tile-size', entry.size);
-
-            return tile;
-        });
+            AppMenuDom.addText(tile, 'app-menu-tile-hint doom-menu-tile-size', ((entry.stored) ? appTranslator.get('menu.wad.freeStored') : entry.size));
+            // A stored WAD would only be refused as a duplicate, after its download: out of reach of every input.
+            tile.disabled = entry.stored;
+            if (!entry.stored) {
+                tiles.push(tile);
+            }
+        }
         const actions = AppMenuDom.addElement(modal, 'div', 'app-menu-modal-actions');
         const back    = AppMenuDom.addButton(actions, 'app-menu-button app-menu-button-secondary', appTranslator.get('menu.back'), () => this._showChoices());
 
         this._nav = new AppMenuListNavigation(() => back.click(), () => !this._isTopOverlay())
             .setEscapeAsBack(true)
-            .setGrid([...tiles.map((tile, index) => ({row: 0, column: index, span: 1})), {row: 1, column: 0, span: tiles.length}]);
+            .setGrid([...tiles.map((tile, index) => ({row: 0, column: index, span: 1})), {row: 1, column: 0, span: Math.max(1, tiles.length)}]);
         for (const button of [...tiles, back]) {
             this._nav.addButtonItem(button);
         }
@@ -117,12 +124,27 @@ class MenuAddWadModal extends MenuModal {
         input.focus();
     }
 
-    static _freeWads() {
-        return DoomExternalLinks.FREE_WADS.map((wad) => ({
-            url:         DoomExternalLinks.FREE_WADS_BASE_URL + wad.file,
-            title:       (DoomWadEditions.describe(wad.sha1)?.name ?? wad.file),
-            description: appTranslator.get(wad.descriptionCode),
-            size:        AppMenuDom.formatSize(wad.size)
-        }));
+    _freeWads() {
+        return DoomExternalLinks.FREE_WADS.map((wad) => {
+            const edition = DoomWadEditions.describe(wad.sha1);
+
+            return {
+                url:         DoomExternalLinks.FREE_WADS_BASE_URL + wad.file,
+                title:       (edition?.name ?? wad.file),
+                description: appTranslator.get(wad.descriptionCode),
+                size:        AppMenuDom.formatSize(wad.size),
+                stored:      this._isStored(edition)
+            };
+        });
+    }
+
+    // A stored WAD carries the title and version of its edition, found by the sha1 at its import: the same pair
+    // means the same file.
+    _isStored(edition) {
+        if (edition === null) {
+            return false;
+        }
+
+        return this._storedWads.some((meta) => ((meta.title === edition.name) && (meta.version === edition.version)));
     }
 }

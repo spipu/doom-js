@@ -142,6 +142,12 @@ class DoomTranslations {
                 it: 'Scarica Freedoom o lo shareware di Doom',
                 es: 'Descargar Freedoom o el shareware de Doom'
             },
+            'menu.wad.freeStored': {
+                fr: 'Déjà dans la liste',
+                en: 'Already in the list',
+                it: 'Già nella lista',
+                es: 'Ya está en la lista'
+            },
             'menu.wad.freeTitle': {
                 fr: 'Ajouter un WAD gratuit',
                 en: 'Add a free WAD',

@@ -146,7 +146,8 @@ class WadListScreen extends AbstractMenuScreen {
             (url) => this._onAddUrl(url),
             (file) => this._onAddFile(file),
             (url) => this._download(url),
-            this._typedUrl
+            this._typedUrl,
+            this._shownWads
         );
     }
 

@@ -483,6 +483,13 @@
     font-weight: normal;
 }
 
+/* A tile out of reach (a free WAD already stored): grey from its icon to its last line. */
+.app-menu-button.app-menu-tile:disabled,
+.app-menu-tile:disabled::before,
+.app-menu-tile:disabled .app-menu-tile-hint {
+    color: rgba(255, 255, 255, 0.35);
+}
+
 .app-menu-input {
     background: rgba(0, 0, 0, 0.5);
     border: max(0.06em, 1px) solid rgba(255, 255, 255, 0.2);

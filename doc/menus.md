@@ -10,7 +10,7 @@ Mouse, keyboard, gamepad and touch drive every menu the same way, through the ge
 
 - **WAD list**: stored WADs persist in IndexedDB across sessions and updates; the selected one's detail (version, size, date added) sits beside the list with a *Play* button. On a touch screen a first tap selects a WAD, a second opens it.
 - With no WAD stored, the list says a game file is needed and points to *Add a WAD file*, where the free WADs download in two clicks, then to *Help*.
-- *Add a WAD file* opens a choice between an address, a local file and the free WADs (Freedoom Phase 1 and Phase 2, Doom shareware, listed in `DoomExternalLinks.FREE_WADS` and hosted on www.spipu.net, their title read from the editions table by their SHA-1); a WAD is deleted after a confirmation.
+- *Add a WAD file* opens a choice between an address, a local file and the free WADs (Freedoom Phase 1 and Phase 2, Doom shareware, listed in `DoomExternalLinks.FREE_WADS` and hosted on www.spipu.net, their title read from the editions table by their SHA-1, greyed and out of reach with *Already in the list* when that edition is stored); a WAD is deleted after a confirmation.
 - A known official release, recognised by file hash, is listed under its game and edition (Doom 1 - Ultimate, Doom 2 - Plutonia, Freedoom - Phase 2…), its version (v1.9, v0.13.0) in the detail; the file name stands in for an unrecognised file.
 - A SHA-256 fingerprint of the file, computed at import (or later for a WAD stored before it existed), is how multiplayer devices check they play the same WAD; a refusal names the host's WAD.
 - Importing a file already stored, or an older release of a stored game, is refused with the reason.
