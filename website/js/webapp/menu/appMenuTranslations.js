@@ -229,10 +229,10 @@ class AppMenuTranslations {
                 es: 'Conectando con {nickname}…'
             },
             'multiplayer.lobby.title': {
-                fr: 'Salon — {count}/{capacity} joueurs',
-                en: 'Lobby — {count}/{capacity} players',
-                it: 'Sala — {count}/{capacity} giocatori',
-                es: 'Sala — {count}/{capacity} jugadores'
+                fr: 'Salon - {count}/{capacity} joueurs',
+                en: 'Lobby - {count}/{capacity} players',
+                it: 'Sala - {count}/{capacity} giocatori',
+                es: 'Sala - {count}/{capacity} jugadores'
             },
             'multiplayer.lobby.player': {
                 fr: '{slot}. {nickname}',

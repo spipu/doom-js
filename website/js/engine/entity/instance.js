@@ -10,6 +10,7 @@ class Instance extends AbstractLoadedEntity {
         this._restY             = 0;
         this._rotation          = [0, 0, 0];
         this._worldCenter       = [0, 0, 0];
+        this._worldCenterDirty  = false;    // the transform changed since the centre was computed (several setters place one instance)
         this._delta             = { translate: [0, 0, 0], rotate: [0, 0, 0] };
         this._preRotate         = null; // own rotation of the part, before the deltas (Matrix.composeInstanceTransform)
         this._worldMatrix       = null; // Matrix whose orientation replaces rotation, deltas and preRotate (setWorldMatrix)
@@ -137,7 +138,7 @@ class Instance extends AbstractLoadedEntity {
             crushDamage:       this._crushDamage,
         };
         this._applyCycle(null);
-        this._computeWorldCenter();
+        this._updateDelta();
         if (this._autoStart) {
             this.start();
         }
@@ -146,7 +147,7 @@ class Instance extends AbstractLoadedEntity {
     setObject(objectId) {
         this._objectId = objectId;
         this._object   = loader.objects().get(objectId);
-        this._computeWorldCenter();
+        this._updateDelta();
         return this;
     }
 
@@ -159,9 +160,11 @@ class Instance extends AbstractLoadedEntity {
         this._position[0]    += dx;
         this._position[1]    += dy;
         this._position[2]    += dz;
-        this._worldCenter[0] += dx;
-        this._worldCenter[1] += dy;
-        this._worldCenter[2] += dz;
+        if (!this._worldCenterDirty) {
+            this._worldCenter[0] += dx;
+            this._worldCenter[1] += dy;
+            this._worldCenter[2] += dz;
+        }
         this._rebaseRide();
         return this;
     }
@@ -169,9 +172,11 @@ class Instance extends AbstractLoadedEntity {
     // Translating by (target - position) can miss the target by a rounding
     // bit: a restored save must land exactly where it was taken.
     placeAt(x, y, z) {
-        this._worldCenter[0] += (x - this._position[0]);
-        this._worldCenter[1] += (y - this._position[1]);
-        this._worldCenter[2] += (z - this._position[2]);
+        if (!this._worldCenterDirty) {
+            this._worldCenter[0] += (x - this._position[0]);
+            this._worldCenter[1] += (y - this._position[1]);
+            this._worldCenter[2] += (z - this._position[2]);
+        }
         this._position[0]     = x;
         this._position[1]     = y;
         this._position[2]     = z;
@@ -186,9 +191,10 @@ class Instance extends AbstractLoadedEntity {
         }
     }
 
-    _computeWorldCenter() {
+    // The animation moved: its deltas as it stands now, the centre with them.
+    _updateDelta() {
         this._delta = this._interpolate();
-        this._refreshWorldCenter();
+        this._invalidateWorldCenter();
     }
 
     /**
@@ -204,7 +210,7 @@ class Instance extends AbstractLoadedEntity {
         const dy = ((position[1] + deltaTranslate[1]) - (this._position[1] + this._delta.translate[1]));
         this._position = [position[0], position[1], position[2]];
         this._delta    = {translate: [deltaTranslate[0], deltaTranslate[1], deltaTranslate[2]], rotate: [deltaRotate[0], deltaRotate[1], deltaRotate[2]]};
-        this._refreshWorldCenter();
+        this._invalidateWorldCenter();
         this._noteMotionDir(((Math.abs(dy) <= Instance.MOTION_EPSILON) ? 0 : Math.sign(dy)));
 
         return this;
@@ -212,16 +218,22 @@ class Instance extends AbstractLoadedEntity {
 
     // The centre in the world again, once the object's own vertices have moved (Object3d.refreshGeometry).
     refreshWorldCenter() {
-        this._refreshWorldCenter();
+        this._invalidateWorldCenter();
 
         return this;
     }
 
-    _refreshWorldCenter() {
+    // The transform changed: the centre is computed again when next read (getWorldCenter).
+    _invalidateWorldCenter() {
+        this._worldCenterDirty = true;
+    }
+
+    _updateWorldCenter() {
         const lc = this._object.getCenter();
         const m  = Matrix.composeInstanceTransform(this.getTransform());
         const p  = m.multiplyPosition([lc[0], lc[1], lc[2], 1]);
-        this._worldCenter = [p[0], p[1], p[2]];
+        this._worldCenter      = [p[0], p[1], p[2]];
+        this._worldCenterDirty = false;
     }
 
     // Predicates ANDed before a proximity/action trigger may fire (a locked
@@ -282,6 +294,10 @@ class Instance extends AbstractLoadedEntity {
     }
 
     getWorldCenter() {
+        if (this._worldCenterDirty) {
+            this._updateWorldCenter();
+        }
+
         return this._worldCenter;
     }
 
@@ -315,7 +331,7 @@ class Instance extends AbstractLoadedEntity {
         this._animStopTime    = prev.stopTime;
         this._animPaused      = prev.paused;
         this._animDone        = prev.done;
-        this._computeWorldCenter();
+        this._updateDelta();
     }
 
     // Plain-data snapshot restorable by importAnimState after a deterministic
@@ -365,7 +381,7 @@ class Instance extends AbstractLoadedEntity {
         this._rideOn             = rideOnInstance;
         this._rideBaseY          = state.rideBaseY;
         this._rideLastDy         = state.rideLastDy;
-        this._computeWorldCenter();
+        this._updateDelta();
 
         const firstT  = ((this._animKeyframes.length > 0) ? this._animKeyframes[0].t : 0);
         const started = (this._animPlaying || this._animDone || (this._animTime > firstT));
@@ -394,9 +410,10 @@ class Instance extends AbstractLoadedEntity {
     }
 
     _contactDamage(user, dt) {
-        const dx = user.getCenterX() - this._worldCenter[0];
-        const dy = user.getCenterY() - this._worldCenter[1];
-        const dz = user.getCenterZ() - this._worldCenter[2];
+        const center = this.getWorldCenter();
+        const dx     = user.getCenterX() - center[0];
+        const dy     = user.getCenterY() - center[1];
+        const dz     = user.getCenterZ() - center[2];
         const inRange = (Math.sqrt(dx*dx + dy*dy + dz*dz) <= this._damage.radius);
         if (this._damage.type === 'direct') {
             if (inRange && !(this._wasInDamageRange.get(user) ?? false)) {
@@ -488,7 +505,7 @@ class Instance extends AbstractLoadedEntity {
         if (dy !== this._rideLastDy) {
             this._rideLastDy  = dy;
             this._position[1] = this._rideBaseY + dy;
-            this._computeWorldCenter();
+            this._updateDelta();
         }
     }
 
@@ -597,7 +614,7 @@ class Instance extends AbstractLoadedEntity {
             }
         }
 
-        this._computeWorldCenter();
+        this._updateDelta();
 
         const dy = (this._delta.translate[1] - prevY);
         this._noteMotionDir(((!this._animPlaying || (Math.abs(dy) <= Instance.MOTION_EPSILON)) ? 0 : Math.sign(dy)));
@@ -682,7 +699,7 @@ class Instance extends AbstractLoadedEntity {
      */
     setPreRotate(rotate) {
         this._preRotate = rotate;
-        this._refreshWorldCenter();
+        this._invalidateWorldCenter();
 
         return this;
     }
@@ -701,7 +718,7 @@ class Instance extends AbstractLoadedEntity {
             this._position[1] = matrix.v[3][1];
             this._position[2] = matrix.v[3][2];
         }
-        this._refreshWorldCenter();
+        this._invalidateWorldCenter();
 
         return this;
     }
@@ -713,7 +730,7 @@ class Instance extends AbstractLoadedEntity {
      */
     setRotation(rotation) {
         this._rotation = [rotation[0], rotation[1], rotation[2]];
-        this._refreshWorldCenter();
+        this._invalidateWorldCenter();
 
         return this;
     }
@@ -765,9 +782,10 @@ class Instance extends AbstractLoadedEntity {
     // A cylinder measures its vertical window from the live base to the user's
     // feet, so a tall target does not eat into the horizontal reach.
     _inInteractionRange(user) {
-        const dx    = user.getCenterX() - this._worldCenter[0];
-        const dz    = user.getCenterZ() - this._worldCenter[2];
-        const radSq = (this._interactionRadius * this._interactionRadius);
+        const center = this.getWorldCenter();
+        const dx     = user.getCenterX() - center[0];
+        const dz     = user.getCenterZ() - center[2];
+        const radSq  = (this._interactionRadius * this._interactionRadius);
         if (this._interactionShape === 'cylinder') {
             if (((dx * dx) + (dz * dz)) > radSq) {
                 return false;
@@ -776,7 +794,7 @@ class Instance extends AbstractLoadedEntity {
 
             return ((delta <= this._interactionReachAbove) && (delta >= -this._interactionReachBelow));
         }
-        const dy = ((this._interactionShape === 'planar') ? 0 : (user.getCenterY() - this._worldCenter[1]));
+        const dy = ((this._interactionShape === 'planar') ? 0 : (user.getCenterY() - center[1]));
 
         return (((dx * dx) + (dy * dy) + (dz * dz)) <= radSq);
     }

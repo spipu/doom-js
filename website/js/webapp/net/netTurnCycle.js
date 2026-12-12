@@ -155,6 +155,7 @@ class NetTurnCycle {
         const sub = this._subs.get(peer.getId());
         if ((sub !== undefined) && (message.type === NetGameProtocol.LEVEL_READY) && (sub.phase === NetTurnCycle.SYNCING)
             && (message.seq === this._levelSeq)) {
+            this._levelReady(sub.playerId, message);
             sub.phase = NetTurnCycle.JOINING;
             // A page gone to the background while it built stays exempt until it comes back.
             peer.setLivenessSuspended(NetTurnCycle._isAway(sub));
@@ -162,6 +163,36 @@ class NetTurnCycle {
                 peer.sendControl(this._phase);
             }
         }
+    }
+
+    /**
+     * For a game's own cycle: a sub reported the current level built, with what
+     * its game put in its levelReady; nothing by default.
+     *
+     * @param {int}    playerId
+     * @param {object} message  - the levelReady
+     */
+    _levelReady(playerId, message) {
+    }
+
+    /**
+     * @param {NetPeer} peer
+     * @returns {int|null} the player of a sub in the cycle, null for one not in it
+     */
+    playerIdOf(peer) {
+        const sub = (this._subs.get(peer.getId()) ?? null);
+
+        return ((sub !== null) ? sub.playerId : null);
+    }
+
+    /**
+     * @param {NetPeer} peer
+     * @returns {boolean} a sub in the cycle still building the level it was sent
+     */
+    isBuilding(peer) {
+        const sub = (this._subs.get(peer.getId()) ?? null);
+
+        return ((sub !== null) && (sub.phase === NetTurnCycle.SYNCING));
     }
 
     // A command for another turn — the answer to a state sent before a level
