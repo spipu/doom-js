@@ -165,6 +165,16 @@ class AppInputGamepad {
         return this._button(index);
     }
 
+    /**
+     * One axis by its index, past the dead zone (standard mapping: RIGHT_STICK_X, RIGHT_STICK_Y).
+     *
+     * @param {int} index - 0-based
+     * @returns {number} -1..+1, hardware convention (right and down positive)
+     */
+    readAxis(index) {
+        return this._axis(index, false);
+    }
+
     // A default on the d-pad is only trusted on the standard mapping, where
     // 12-15 are the d-pad (see readDpadUp); a button the player bound is.
     readAction(action) {
@@ -304,4 +314,6 @@ AppInputGamepad.SHOULDER_RIGHT_BUTTON = 5;
 AppInputGamepad.DPAD_FIRST_BUTTON     = 12;
 AppInputGamepad.LEFT_STICK_X          = 0;
 AppInputGamepad.LEFT_STICK_Y          = 1;
+AppInputGamepad.RIGHT_STICK_X         = 2;
+AppInputGamepad.RIGHT_STICK_Y         = 3;
 AppInputGamepad.NAME_MAX_LENGTH       = 24;
