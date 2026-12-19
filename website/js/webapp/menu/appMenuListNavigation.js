@@ -9,7 +9,8 @@
  * or left stick with auto-repeat, button 0 validates, button 1 goes back, the
  * shoulders page). The selection clamps at both ends (no wrap-around); an
  * optional row of side buttons above the list and a row of bottom buttons
- * below it join the vertical flow. The owner provides the back action and the
+ * below it join the vertical flow, a button beside it on its right the
+ * horizontal one. The owner provides the back action and the
  * blocked state (its own modality).
  */
 class AppMenuListNavigation {
@@ -52,6 +53,8 @@ class AppMenuListNavigation {
         this._bottomButtons     = [];
         this._bottomIndex       = -1;
         this._backButton        = null;
+        this._asideButton       = null;
+        this._asideFocused      = false;
         this._onPage            = null;
         this._onSelect          = null;
         this._selectFirstTap    = false;
@@ -156,8 +159,10 @@ class AppMenuListNavigation {
     // Only the list: this runs on every refresh, and dropping the side or
     // bottom highlight there would undo a focus deliberately placed by the screen.
     clear() {
-        this._items = [];
-        this._index = -1;
+        this._focusAside(false);
+        this._items       = [];
+        this._index       = -1;
+        this._asideButton = null;
 
         return this;
     }
@@ -207,6 +212,17 @@ class AppMenuListNavigation {
     // What every back input plays, through its click so the press feedback shows (the way out of a simple menu).
     setBackTarget(el) {
         this._backButton = el;
+
+        return this;
+    }
+
+    // A button beside the list, on its right (an action on the selected entry's
+    // detail): Right from an entry without a value to cycle reaches it while it
+    // is shown (not hidden), Left goes back to the entry, Up / Down go back into
+    // the list, Validate clicks it.
+    setAsideButton(el) {
+        this._asideButton  = el;
+        this._asideFocused = false;
 
         return this;
     }
@@ -264,7 +280,7 @@ class AppMenuListNavigation {
     // Initial selection only: a highlight deliberately put on a side or bottom
     // button wins over the convenience of landing on the first entry.
     selectFirst() {
-        if ((this._items.length > 0) && (this._sideIndex === -1) && (this._bottomIndex === -1)) {
+        if ((this._items.length > 0) && (this._sideIndex === -1) && (this._bottomIndex === -1) && !this._asideFocused) {
             this.selectIndex(0);
         }
 
@@ -278,7 +294,7 @@ class AppMenuListNavigation {
     // A rebuilt list takes its selection back without pulling the focus off
     // a side or bottom button.
     restoreIndex(index) {
-        if ((this._sideIndex === -1) && (this._bottomIndex === -1)) {
+        if ((this._sideIndex === -1) && (this._bottomIndex === -1) && !this._asideFocused) {
             return this.selectIndex(index);
         }
         this._index = index;
@@ -289,6 +305,7 @@ class AppMenuListNavigation {
     selectIndex(index) {
         this._focusSideAt(-1);
         this._focusBottomAt(-1);
+        this._focusAside(false);
         if (this._index === index) {
             return this;
         }
@@ -349,10 +366,11 @@ class AppMenuListNavigation {
     }
 
     _focusSignature() {
-        return (this._index + '|' + this._sideIndex + '|' + this._bottomIndex);
+        return (this._index + '|' + this._sideIndex + '|' + this._bottomIndex + '|' + this._asideFocused);
     }
 
     _moveSelectionStep(delta) {
+        this._focusAside(false);
         if (this._grid !== null) {
             this._gridStep(0, delta);
             return this;
@@ -395,6 +413,10 @@ class AppMenuListNavigation {
     }
 
     activateSelection() {
+        if (this._asideFocused) {
+            this._asideButton.click();
+            return this;
+        }
         if (this._sideButtons[this._sideIndex] !== undefined) {
             this._sideButtons[this._sideIndex].click();
             return this;
@@ -425,9 +447,15 @@ class AppMenuListNavigation {
         AppMenuDom.press(entry.el, 'app-menu-item-pressed', entry.action);
     }
 
-    // Left/Right walks the side or bottom row, moves a horizontal list, or
-    // cycles the selected entry's value.
+    // Left/Right walks the side or bottom row, moves a horizontal list, cycles
+    // the selected entry's value, or goes to the aside button and back.
     _stepSideways(dir) {
+        if (this._asideFocused) {
+            if (dir < 0) {
+                this._moveFocus(() => this._focusAside(false));
+            }
+            return;
+        }
         if (this._sideIndex !== -1) {
             this._focusSideAt(Math.max(0, Math.min(this._sideButtons.length - 1, this._sideIndex + dir)));
             return;
@@ -445,9 +473,16 @@ class AppMenuListNavigation {
             return;
         }
         const entry = this._items[this._index];
-        if ((entry !== undefined) && ((entry.adjust ?? null) !== null)) {
+        if (entry === undefined) {
+            return;
+        }
+        if ((entry.adjust ?? null) !== null) {
             AppMenuSound.play(AppMenuSound.CHANGE);
             entry.adjust(dir);
+            return;
+        }
+        if ((dir > 0) && (this._asideButton !== null) && !this._asideButton.hidden) {
+            this._moveFocus(() => this._focusAside(true));
         }
     }
 
@@ -565,8 +600,21 @@ class AppMenuListNavigation {
         }
     }
 
+    // The list keeps its index, only the visible highlight switches, like _focusSideAt.
+    _focusAside(flag) {
+        if ((this._asideButton === null) || (flag === this._asideFocused)) {
+            return;
+        }
+        this._asideFocused = flag;
+        this._asideButton.classList.toggle('app-menu-button-focus', flag);
+        const entry = this._items[this._index];
+        if (entry !== undefined) {
+            entry.el.classList.toggle(AppMenuListNavigation._selectionClass(entry), !flag);
+        }
+    }
+
     _isHighlighted(entry) {
-        return ((this._items[this._index] === entry) && (this._sideIndex === -1) && (this._bottomIndex === -1));
+        return ((this._items[this._index] === entry) && (this._sideIndex === -1) && (this._bottomIndex === -1) && !this._asideFocused);
     }
 
     static _selectionClass(entry) {

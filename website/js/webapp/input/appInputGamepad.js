@@ -155,6 +155,16 @@ class AppInputGamepad {
         return ((pad !== null) ? Array.from(pad.axes) : []);
     }
 
+    /**
+     * One button by its index, without the array of readRawButtons (a reading on every frame).
+     *
+     * @param {int} index - 0-based (standard mapping: 6 L2, 7 R2)
+     * @returns {boolean} held past half of its travel
+     */
+    readButton(index) {
+        return this._button(index);
+    }
+
     // A default on the d-pad is only trusted on the standard mapping, where
     // 12-15 are the d-pad (see readDpadUp); a button the player bound is.
     readAction(action) {
